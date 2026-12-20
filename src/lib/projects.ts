@@ -15,6 +15,9 @@ export type ProjectFrontmatter = {
   featured?: boolean
 }
 
+/** The light version passed to cards, without the article text. */
+export type ProjectSummary = ProjectFrontmatter & { slug: string }
+
 export type Project = {
   slug: string
   frontmatter: ProjectFrontmatter
@@ -64,12 +67,13 @@ export function getAllProjects(): Project[] {
     })
 }
 
-export function getFeaturedProjects(): Project[] {
-  // Option A (recommended): use frontmatter featured: true
-  const featured = getAllProjects().filter((p) => p.frontmatter.featured)
+export function getProjectSummaries(): ProjectSummary[] {
+  return getAllProjects().map(({ slug, frontmatter }) => ({ slug, ...frontmatter }))
+}
 
-  // If none are marked featured, just return the first 3 so the homepage never breaks
-  if (featured.length === 0) return getAllProjects().slice(0, 3)
-
-  return featured.slice(0, 6)
+/** Projects with `featured: true` in their frontmatter, newest first. The first one gets the large slot. */
+export function getFeaturedProjects(): ProjectSummary[] {
+  const all = getProjectSummaries()
+  const featured = all.filter((p) => p.featured)
+  return (featured.length ? featured : all).slice(0, 4)
 }

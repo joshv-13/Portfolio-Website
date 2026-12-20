@@ -50,13 +50,3 @@ export function getPostBySlug(slug: string): Post {
 export function getAllPosts(): Post[] {
   return getPostSlugs().map((slug) => getPostBySlug(slug))
 }
-
-export function getRecentPosts(): Post[] {
-  // Option A (recommended): use frontmatter featured: true
-  const featured = getAllPosts().filter((p) => p.frontmatter.featured)
-
-  // If none are marked featured, just return the first 3 so the homepage never breaks
-  if (featured.length === 0) return getAllPosts().slice(0, 3)
-
-  return featured.slice(0, 6)
-  }

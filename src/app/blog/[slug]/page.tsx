@@ -1,47 +1,32 @@
-import React from 'react'
-import { notFound } from 'next/navigation'
-import { getPostSlugs, getPostBySlug } from '@/lib/posts'
-import { MDXRemote } from 'next-mdx-remote/rsc'
-import remarkGfm from 'remark-gfm'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import Article from '../../components/Article'
+import { getPostBySlug, getPostSlugs } from '@/lib/posts'
+import { formatMonth } from '@/lib/site'
+
+type Props = { params: Promise<{ slug: string }> }
+
+export const dynamicParams = false
 
 export function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }))
 }
 
-export default async function BlogPostPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
-  const { slug } = await params
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { title, excerpt } = getPostBySlug((await params).slug).frontmatter
+  return { title, description: excerpt }
+}
 
-  const slugs = getPostSlugs()
-  if (!slugs.includes(slug)) return notFound()
-
-  const post = getPostBySlug(slug)
-
+export default async function BlogPostPage({ params }: Props) {
+  const { frontmatter, content } = getPostBySlug((await params).slug)
   return (
-    <main style={{ padding: '4.5rem 0 5rem' }}>
-      <div className="container" style={{ maxWidth: 820 }}>
-        <a href="/blog" style={{ fontWeight: 800, textDecoration: 'none' }}>
-          ← Back to Posts
-        </a>
-
-        <h1 style={{ marginTop: '1.25rem', marginBottom: '0.5rem', color: 'rgba(2,8,23,0.95)' }}>
-          {post.frontmatter.title}
-        </h1>
-
-        <p style={{ margin: 0, opacity: 0.7, color: 'rgba(2,8,23,0.72)' }}>
-          {String(post.frontmatter.date)}
-        </p>
-
-        <article style={{ marginTop: '2rem', lineHeight: 1.85, color: 'rgba(2,8,23,0.92)' }}>
-          <MDXRemote
-            source={post.content}
-            options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
-          />
-        </article>
-      </div>
-    </main>
+    <div className="wrap page">
+      <header className="project-head">
+        <Link href="/blog">All writing</Link>
+        <h1>{frontmatter.title}</h1>
+        <p className="muted">{formatMonth(frontmatter.date)}</p>
+      </header>
+      <Article source={content} />
+    </div>
   )
 }

@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Josh Visser's portfolio
 
-## Getting Started
+Next.js site, exported as static files and published to GitHub Pages from `main`:
+https://joshv-13.github.io/Portfolio-Website/
 
-First, run the development server:
+## Run it
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+    npm install
+    npm run dev      # http://localhost:3000/Portfolio-Website
+    npm run build    # writes the static site to out/
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Change things
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+| --- | --- |
+| Projects | `src/data/projects/*.mdx` (add `featured: true` to show one on the home page) |
+| Experience, publications, awards, skills | `src/data/about.ts` |
+| Photos and captions | `src/data/photography.ts` |
+| Résumé | `public/Resume_JoshVisser.pdf` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Images
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Put originals in `media/images`, then run `npm run images`. This writes small WebP copies to
+`public/images`, strips their metadata (including GPS location) and updates `src/data/images.json`.
+Refer to an image by its original name, e.g. `/Portfolio-Website/images/projects/my-project/photo.png`.
+Project card covers are cropped in `scripts/optimize-images.mjs`; add a line there for each new project.

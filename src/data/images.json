@@ -1,0 +1,546 @@
+{
+ "biography-home.png": {
+  "src": "biography-home.webp",
+  "w": 1024,
+  "h": 1536,
+  "small": "biography-home-800.webp"
+ },
+ "covers/Activity-Monitoring.png": {
+  "src": "covers/Activity-Monitoring.webp",
+  "w": 1024,
+  "h": 576,
+  "small": "covers/Activity-Monitoring-800.webp"
+ },
+ "covers/Blind-Corner-Sensing.png": {
+  "src": "covers/Blind-Corner-Sensing.webp",
+  "w": 1672,
+  "h": 941,
+  "small": "covers/Blind-Corner-Sensing-800.webp"
+ },
+ "covers/glideguard-retractable-needle.png": {
+  "src": "covers/glideguard-retractable-needle.webp",
+  "w": 1106,
+  "h": 622,
+  "small": "covers/glideguard-retractable-needle-800.webp"
+ },
+ "covers/medially-smart-pillbox.png": {
+  "src": "covers/medially-smart-pillbox.webp",
+  "w": 669,
+  "h": 376
+ },
+ "covers/Multi-Radar.png": {
+  "src": "covers/Multi-Radar.webp",
+  "w": 1024,
+  "h": 576,
+  "small": "covers/Multi-Radar-800.webp"
+ },
+ "covers/Radar-Camera-Digital-Twin.png": {
+  "src": "covers/Radar-Camera-Digital-Twin.webp",
+  "w": 1672,
+  "h": 941,
+  "small": "covers/Radar-Camera-Digital-Twin-800.webp"
+ },
+ "covers/summitsafe-boot.png": {
+  "src": "covers/summitsafe-boot.webp",
+  "w": 1312,
+  "h": 738,
+  "small": "covers/summitsafe-boot-800.webp"
+ },
+ "covers/synthetic-lung.png": {
+  "src": "covers/synthetic-lung.webp",
+  "w": 1024,
+  "h": 576,
+  "small": "covers/synthetic-lung-800.webp"
+ },
+ "covers/Touchless-Access-Reflectarray.png": {
+  "src": "covers/Touchless-Access-Reflectarray.webp",
+  "w": 1672,
+  "h": 941,
+  "small": "covers/Touchless-Access-Reflectarray-800.webp"
+ },
+ "covers/Video-to-Virtual-Radar.png": {
+  "src": "covers/Video-to-Virtual-Radar.webp",
+  "w": 1672,
+  "h": 941,
+  "small": "covers/Video-to-Virtual-Radar-800.webp"
+ },
+ "photography/Annapurna.jpeg": {
+  "src": "photography/Annapurna.webp",
+  "w": 2000,
+  "h": 1500,
+  "small": "photography/Annapurna-800.webp"
+ },
+ "photography/canal.jpeg": {
+  "src": "photography/canal.webp",
+  "w": 1205,
+  "h": 1976,
+  "small": "photography/canal-800.webp"
+ },
+ "photography/croatia.jpeg": {
+  "src": "photography/croatia.webp",
+  "w": 1910,
+  "h": 1536,
+  "small": "photography/croatia-800.webp"
+ },
+ "photography/giraffe.jpeg": {
+  "src": "photography/giraffe.webp",
+  "w": 1723,
+  "h": 1395,
+  "small": "photography/giraffe-800.webp"
+ },
+ "photography/greece_boats.jpeg": {
+  "src": "photography/greece_boats.webp",
+  "w": 1501,
+  "h": 1265,
+  "small": "photography/greece_boats-800.webp"
+ },
+ "photography/hiking.jpeg": {
+  "src": "photography/hiking.webp",
+  "w": 2000,
+  "h": 1500,
+  "small": "photography/hiking-800.webp"
+ },
+ "photography/Hoi_an.jpeg": {
+  "src": "photography/Hoi_an.webp",
+  "w": 2000,
+  "h": 1985,
+  "small": "photography/Hoi_an-800.webp"
+ },
+ "photography/hut.jpeg": {
+  "src": "photography/hut.webp",
+  "w": 1536,
+  "h": 1668,
+  "small": "photography/hut-800.webp"
+ },
+ "photography/hut2.jpeg": {
+  "src": "photography/hut2.webp",
+  "w": 1536,
+  "h": 2048,
+  "small": "photography/hut2-800.webp"
+ },
+ "photography/Japan.jpeg": {
+  "src": "photography/Japan.webp",
+  "w": 2000,
+  "h": 3286,
+  "small": "photography/Japan-800.webp"
+ },
+ "photography/Khao_Lak.jpeg": {
+  "src": "photography/Khao_Lak.webp",
+  "w": 2000,
+  "h": 1500,
+  "small": "photography/Khao_Lak-800.webp"
+ },
+ "photography/leopard.jpeg": {
+  "src": "photography/leopard.webp",
+  "w": 1451,
+  "h": 1201,
+  "small": "photography/leopard-800.webp"
+ },
+ "photography/lions.jpeg": {
+  "src": "photography/lions.webp",
+  "w": 1463,
+  "h": 1074,
+  "small": "photography/lions-800.webp"
+ },
+ "photography/macchu_picchu.jpeg": {
+  "src": "photography/macchu_picchu.webp",
+  "w": 1466,
+  "h": 1300,
+  "small": "photography/macchu_picchu-800.webp"
+ },
+ "photography/nepal.jpeg": {
+  "src": "photography/nepal.webp",
+  "w": 1536,
+  "h": 1723,
+  "small": "photography/nepal-800.webp"
+ },
+ "photography/slovenia.jpeg": {
+  "src": "photography/slovenia.webp",
+  "w": 1873,
+  "h": 738,
+  "small": "photography/slovenia-800.webp"
+ },
+ "photography/stars.jpeg": {
+  "src": "photography/stars.webp",
+  "w": 2000,
+  "h": 1500,
+  "small": "photography/stars-800.webp"
+ },
+ "photography/street.jpeg": {
+  "src": "photography/street.webp",
+  "w": 1261,
+  "h": 1834,
+  "small": "photography/street-800.webp"
+ },
+ "photography/surfboards.jpeg": {
+  "src": "photography/surfboards.webp",
+  "w": 1536,
+  "h": 2049,
+  "small": "photography/surfboards-800.webp"
+ },
+ "photography/tofino.jpeg": {
+  "src": "photography/tofino.webp",
+  "w": 1818,
+  "h": 1228,
+  "small": "photography/tofino-800.webp"
+ },
+ "photography/venice.jpeg": {
+  "src": "photography/venice.webp",
+  "w": 1814,
+  "h": 1264,
+  "small": "photography/venice-800.webp"
+ },
+ "photography/whistler.jpeg": {
+  "src": "photography/whistler.webp",
+  "w": 2000,
+  "h": 1500,
+  "small": "photography/whistler-800.webp"
+ },
+ "projects/blind-corner-sensing/coverage-concept.png": {
+  "src": "projects/blind-corner-sensing/coverage-concept.webp",
+  "w": 957,
+  "h": 606
+ },
+ "projects/blind-corner-sensing/hero.png": {
+  "src": "projects/blind-corner-sensing/hero.webp",
+  "w": 1672,
+  "h": 941,
+  "small": "projects/blind-corner-sensing/hero-800.webp"
+ },
+ "projects/blind-corner-sensing/intersection-trials.png": {
+  "src": "projects/blind-corner-sensing/intersection-trials.webp",
+  "w": 1560,
+  "h": 870,
+  "small": "projects/blind-corner-sensing/intersection-trials-800.webp"
+ },
+ "projects/blind-corner-sensing/micro-doppler.png": {
+  "src": "projects/blind-corner-sensing/micro-doppler.webp",
+  "w": 1506,
+  "h": 342,
+  "small": "projects/blind-corner-sensing/micro-doppler-800.webp"
+ },
+ "projects/blind-corner-sensing/prototype.png": {
+  "src": "projects/blind-corner-sensing/prototype.webp",
+  "w": 642,
+  "h": 582
+ },
+ "projects/glideguard/exploded.png": {
+  "src": "projects/glideguard/exploded.webp",
+  "w": 1106,
+  "h": 647,
+  "small": "projects/glideguard/exploded-800.webp"
+ },
+ "projects/glideguard/hero.png": {
+  "src": "projects/glideguard/hero.webp",
+  "w": 1140,
+  "h": 1184,
+  "small": "projects/glideguard/hero-800.webp"
+ },
+ "projects/glideguard/latch-steps.png": {
+  "src": "projects/glideguard/latch-steps.webp",
+  "w": 825,
+  "h": 605
+ },
+ "projects/glideguard/three-stage.png": {
+  "src": "projects/glideguard/three-stage.webp",
+  "w": 1145,
+  "h": 540,
+  "small": "projects/glideguard/three-stage-800.webp"
+ },
+ "projects/ltc-bathroom-radar/CNNLSTM.png": {
+  "src": "projects/ltc-bathroom-radar/CNNLSTM.webp",
+  "w": 1313,
+  "h": 379,
+  "small": "projects/ltc-bathroom-radar/CNNLSTM-800.webp"
+ },
+ "projects/ltc-bathroom-radar/fig1-workflow.png": {
+  "src": "projects/ltc-bathroom-radar/fig1-workflow.webp",
+  "w": 1220,
+  "h": 410,
+  "small": "projects/ltc-bathroom-radar/fig1-workflow-800.webp"
+ },
+ "projects/ltc-bathroom-radar/fig2-activities-heatmaps.png": {
+  "src": "projects/ltc-bathroom-radar/fig2-activities-heatmaps.webp",
+  "w": 1106,
+  "h": 1462,
+  "small": "projects/ltc-bathroom-radar/fig2-activities-heatmaps-800.webp"
+ },
+ "projects/ltc-bathroom-radar/fig3-setup-layouts.png": {
+  "src": "projects/ltc-bathroom-radar/fig3-setup-layouts.webp",
+  "w": 1524,
+  "h": 822,
+  "small": "projects/ltc-bathroom-radar/fig3-setup-layouts-800.webp"
+ },
+ "projects/ltc-bathroom-radar/fig4-processing.png": {
+  "src": "projects/ltc-bathroom-radar/fig4-processing.webp",
+  "w": 1250,
+  "h": 700,
+  "small": "projects/ltc-bathroom-radar/fig4-processing-800.webp"
+ },
+ "projects/ltc-bathroom-radar/fig6-confusion-matrices.png": {
+  "src": "projects/ltc-bathroom-radar/fig6-confusion-matrices.webp",
+  "w": 1054,
+  "h": 1084,
+  "small": "projects/ltc-bathroom-radar/fig6-confusion-matrices-800.webp"
+ },
+ "projects/ltc-bathroom-radar/fig7-no-transfer.png": {
+  "src": "projects/ltc-bathroom-radar/fig7-no-transfer.webp",
+  "w": 914,
+  "h": 820
+ },
+ "projects/ltc-bathroom-radar/hero.jpg": {
+  "src": "projects/ltc-bathroom-radar/hero.webp",
+  "w": 1024,
+  "h": 1024,
+  "small": "projects/ltc-bathroom-radar/hero-800.webp"
+ },
+ "projects/medially/device-render.png": {
+  "src": "projects/medially/device-render.webp",
+  "w": 669,
+  "h": 440
+ },
+ "projects/medially/exploded-view.png": {
+  "src": "projects/medially/exploded-view.webp",
+  "w": 392,
+  "h": 302
+ },
+ "projects/medially/firebase-backend.png": {
+  "src": "projects/medially/firebase-backend.webp",
+  "w": 1118,
+  "h": 791,
+  "small": "projects/medially/firebase-backend-800.webp"
+ },
+ "projects/medially/firebase-frontend.png": {
+  "src": "projects/medially/firebase-frontend.webp",
+  "w": 624,
+  "h": 442
+ },
+ "projects/medially/hero.png": {
+  "src": "projects/medially/hero.webp",
+  "w": 504,
+  "h": 504
+ },
+ "projects/medially/lstm-architecture.png": {
+  "src": "projects/medially/lstm-architecture.webp",
+  "w": 574,
+  "h": 218
+ },
+ "projects/medially/pill-confusion-matrix.png": {
+  "src": "projects/medially/pill-confusion-matrix.webp",
+  "w": 605,
+  "h": 565
+ },
+ "projects/medially/pose-and-face.png": {
+  "src": "projects/medially/pose-and-face.webp",
+  "w": 629,
+  "h": 623
+ },
+ "projects/medially/wiring-diagram.png": {
+  "src": "projects/medially/wiring-diagram.webp",
+  "w": 944,
+  "h": 455
+ },
+ "projects/multi-radar/baseline.png": {
+  "src": "projects/multi-radar/baseline.webp",
+  "w": 2000,
+  "h": 1136,
+  "small": "projects/multi-radar/baseline-800.webp"
+ },
+ "projects/multi-radar/fall-logic.png": {
+  "src": "projects/multi-radar/fall-logic.webp",
+  "w": 1260,
+  "h": 570,
+  "small": "projects/multi-radar/fall-logic-800.webp"
+ },
+ "projects/multi-radar/gui-screenshot.png": {
+  "src": "projects/multi-radar/gui-screenshot.webp",
+  "w": 1163,
+  "h": 1012,
+  "small": "projects/multi-radar/gui-screenshot-800.webp"
+ },
+ "projects/multi-radar/multi-radar-hero.jpg": {
+  "src": "projects/multi-radar/multi-radar-hero.webp",
+  "w": 1024,
+  "h": 1024,
+  "small": "projects/multi-radar/multi-radar-hero-800.webp"
+ },
+ "projects/multi-radar/system-architecture.png": {
+  "src": "projects/multi-radar/system-architecture.webp",
+  "w": 1880,
+  "h": 802,
+  "small": "projects/multi-radar/system-architecture-800.webp"
+ },
+ "projects/multi-radar/testing.png": {
+  "src": "projects/multi-radar/testing.webp",
+  "w": 2000,
+  "h": 1710,
+  "small": "projects/multi-radar/testing-800.webp"
+ },
+ "projects/radar-camera-digital-twin/hero.png": {
+  "src": "projects/radar-camera-digital-twin/hero.webp",
+  "w": 1672,
+  "h": 941,
+  "small": "projects/radar-camera-digital-twin/hero-800.webp"
+ },
+ "projects/radar-camera-digital-twin/linked-observations.png": {
+  "src": "projects/radar-camera-digital-twin/linked-observations.webp",
+  "w": 1350,
+  "h": 975,
+  "small": "projects/radar-camera-digital-twin/linked-observations-800.webp"
+ },
+ "projects/radar-camera-digital-twin/timing.png": {
+  "src": "projects/radar-camera-digital-twin/timing.webp",
+  "w": 2000,
+  "h": 1143,
+  "small": "projects/radar-camera-digital-twin/timing-800.webp"
+ },
+ "projects/radar-camera-digital-twin/viewpoint-geometry.png": {
+  "src": "projects/radar-camera-digital-twin/viewpoint-geometry.webp",
+  "w": 1446,
+  "h": 630,
+  "small": "projects/radar-camera-digital-twin/viewpoint-geometry-800.webp"
+ },
+ "projects/radar-camera-digital-twin/workflow.png": {
+  "src": "projects/radar-camera-digital-twin/workflow.webp",
+  "w": 2000,
+  "h": 1143,
+  "small": "projects/radar-camera-digital-twin/workflow-800.webp"
+ },
+ "projects/summitsafe/architecture.png": {
+  "src": "projects/summitsafe/architecture.webp",
+  "w": 1172,
+  "h": 922,
+  "small": "projects/summitsafe/architecture-800.webp"
+ },
+ "projects/summitsafe/hero.jpg": {
+  "src": "projects/summitsafe/hero.webp",
+  "w": 1820,
+  "h": 524,
+  "small": "projects/summitsafe/hero-800.webp"
+ },
+ "projects/summitsafe/prototype.png": {
+  "src": "projects/summitsafe/prototype.webp",
+  "w": 2000,
+  "h": 1089,
+  "small": "projects/summitsafe/prototype-800.webp"
+ },
+ "projects/synthetic-lung/breathing-mechanics.jpg": {
+  "src": "projects/synthetic-lung/breathing-mechanics.webp",
+  "w": 2000,
+  "h": 1568,
+  "small": "projects/synthetic-lung/breathing-mechanics-800.webp"
+ },
+ "projects/synthetic-lung/hero.jpg": {
+  "src": "projects/synthetic-lung/hero.webp",
+  "w": 1024,
+  "h": 1024,
+  "small": "projects/synthetic-lung/hero-800.webp"
+ },
+ "projects/touchless-access-reflectarray/gesture-examples.png": {
+  "src": "projects/touchless-access-reflectarray/gesture-examples.webp",
+  "w": 1545,
+  "h": 633,
+  "small": "projects/touchless-access-reflectarray/gesture-examples-800.webp"
+ },
+ "projects/touchless-access-reflectarray/hero.png": {
+  "src": "projects/touchless-access-reflectarray/hero.webp",
+  "w": 1672,
+  "h": 941,
+  "small": "projects/touchless-access-reflectarray/hero-800.webp"
+ },
+ "projects/touchless-access-reflectarray/prototype.png": {
+  "src": "projects/touchless-access-reflectarray/prototype.webp",
+  "w": 705,
+  "h": 666
+ },
+ "projects/touchless-access-reflectarray/reflectarray-design.png": {
+  "src": "projects/touchless-access-reflectarray/reflectarray-design.webp",
+  "w": 1200,
+  "h": 807,
+  "small": "projects/touchless-access-reflectarray/reflectarray-design-800.webp"
+ },
+ "projects/video-to-virtual-radar/classifier.png": {
+  "src": "projects/video-to-virtual-radar/classifier.webp",
+  "w": 2000,
+  "h": 1143,
+  "small": "projects/video-to-virtual-radar/classifier-800.webp"
+ },
+ "projects/video-to-virtual-radar/hero.png": {
+  "src": "projects/video-to-virtual-radar/hero.webp",
+  "w": 1672,
+  "h": 941,
+  "small": "projects/video-to-virtual-radar/hero-800.webp"
+ },
+ "projects/video-to-virtual-radar/results.png": {
+  "src": "projects/video-to-virtual-radar/results.webp",
+  "w": 2000,
+  "h": 1077,
+  "small": "projects/video-to-virtual-radar/results-800.webp"
+ },
+ "projects/video-to-virtual-radar/workflow.png": {
+  "src": "projects/video-to-virtual-radar/workflow.webp",
+  "w": 2000,
+  "h": 1143,
+  "small": "projects/video-to-virtual-radar/workflow-800.webp"
+ },
+ "radar-view/fall-height.png": {
+  "src": "radar-view/fall-height.webp",
+  "w": 400,
+  "h": 760
+ },
+ "radar-view/fall-photo.png": {
+  "src": "radar-view/fall-photo.webp",
+  "w": 360,
+  "h": 480
+ },
+ "radar-view/fall-side.png": {
+  "src": "radar-view/fall-side.webp",
+  "w": 400,
+  "h": 760
+ },
+ "radar-view/mirror-height.png": {
+  "src": "radar-view/mirror-height.webp",
+  "w": 400,
+  "h": 760
+ },
+ "radar-view/mirror-photo.png": {
+  "src": "radar-view/mirror-photo.webp",
+  "w": 360,
+  "h": 480
+ },
+ "radar-view/mirror-side.png": {
+  "src": "radar-view/mirror-side.webp",
+  "w": 400,
+  "h": 760
+ },
+ "radar-view/walking-height.png": {
+  "src": "radar-view/walking-height.webp",
+  "w": 400,
+  "h": 760
+ },
+ "radar-view/walking-photo.png": {
+  "src": "radar-view/walking-photo.webp",
+  "w": 360,
+  "h": 480
+ },
+ "radar-view/walking-side.png": {
+  "src": "radar-view/walking-side.webp",
+  "w": 400,
+  "h": 760
+ },
+ "radar-view/washing-height.png": {
+  "src": "radar-view/washing-height.webp",
+  "w": 400,
+  "h": 760
+ },
+ "radar-view/washing-photo.png": {
+  "src": "radar-view/washing-photo.webp",
+  "w": 360,
+  "h": 480
+ },
+ "radar-view/washing-side.png": {
+  "src": "radar-view/washing-side.webp",
+  "w": 400,
+  "h": 760
+ }
+}
