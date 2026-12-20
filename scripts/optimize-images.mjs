@@ -54,19 +54,19 @@ for (const [slug, [f, left, top, width, height]] of Object.entries(covers))
   )
 
 // Panels for the camera/radar comparison on the home page, cut from figure 2 of the
-// long-term-care bathroom paper. Coordinates are in the 1106px wide original.
+// long-term-care paper. Coordinates are in the 1106px wide original.
 const FIG = path.join(SRC, 'projects/ltc-bathroom-radar/fig2-activities-heatmaps.png')
 const panels = {
-  walking: { photo: [114, 522, 165, 222], side: [156, 761, 75, 150], height: [267, 761, 75, 150] },
-  fall: { photo: [472, 522, 164, 222], side: [515, 766, 76, 144], height: [628, 766, 76, 144] },
-  washing: { photo: [822, 22, 180, 222], side: [877, 268, 79, 147], height: [993, 268, 79, 147] },
-  mirror: { photo: [116, 990, 160, 221], side: [162, 1242, 75, 138], height: [271, 1242, 75, 138] },
+  walking: { side: [156, 761, 75, 150], height: [267, 761, 75, 150] },
+  fall: { side: [515, 766, 76, 144], height: [628, 766, 76, 144] },
+  washing: { side: [877, 268, 79, 147], height: [993, 268, 79, 147] },
+  mirror: { side: [162, 1242, 75, 138], height: [271, 1242, 75, 138] },
 }
 for (const [name, parts] of Object.entries(panels))
   for (const [part, [left, top, width, height]] of Object.entries(parts))
     jobs.push(async () => {
       const cut = await sharp(FIG).extract({ left, top, width, height }).removeAlpha().toBuffer()
-      const size = part === 'photo' ? { width: 360, height: 480, fit: 'cover' } : { width: 400, height: 760, fit: 'fill' }
+      const size = { width: 400, height: 760, fit: 'fill' }
       await emit(`radar-view/${name}-${part}.png`, sharp(cut).resize({ ...size, kernel: 'cubic' }))
     })
 

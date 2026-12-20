@@ -4,10 +4,10 @@ import { useState } from 'react'
 import Picture from './Picture'
 
 const scenes = [
-  { id: 'fall', label: 'A fall', photo: 'A person lying on a bathroom floor, face covered', note: 'One compact bright spot where the person is lying.' },
-  { id: 'walking', label: 'Walking', photo: 'A person walking across a bathroom, face covered', note: 'Several returns spread over the length of the room.' },
-  { id: 'washing', label: 'Washing hands', photo: 'A person standing at a bathroom sink, face covered', note: 'A cluster of returns around the sink.' },
-  { id: 'mirror', label: 'Cleaning', photo: 'A person wiping a bathroom mirror, face covered', note: 'A strong nearby return, with a fainter one behind it.' },
+  { id: 'fall', label: 'A fall', note: 'A fall: one compact spot where the person is lying.' },
+  { id: 'walking', label: 'Walking', note: 'Walking: several returns spread along the person’s path.' },
+  { id: 'washing', label: 'Standing', note: 'Standing: a cluster of returns where the person stands.' },
+  { id: 'mirror', label: 'Cleaning', note: 'Cleaning: a strong nearby return with a fainter one behind it.' },
 ]
 
 export default function RadarView() {
@@ -23,20 +23,19 @@ export default function RadarView() {
           </button>
         ))}
       </div>
-
-      <div className="rv-stage">
-        <figure className="rv-photo">
-          <Picture src={`radar-view/${id}-photo.png`} alt={scene.photo} />
-          <figcaption>What a camera sees</figcaption>
-        </figure>
-        <figure className="rv-maps">
-          <div className="rv-maps-pair">
-            <Picture src={`radar-view/${id}-side.png`} alt={`Radar map of distance against left-right angle. ${scene.note}`} />
-            <Picture src={`radar-view/${id}-height.png`} alt="Radar map of distance against up-down angle for the same moment." />
+      <figure className="rv-maps">
+        <div className="rv-maps-pair">
+          <div>
+            <Picture src={`radar-view/${id}-side.png`} alt={`Radar map of distance against side-to-side angle. ${scene.note}`} />
+            <span>Distance and side-to-side angle</span>
           </div>
-          <figcaption aria-live="polite">What the radar sees. {scene.note}</figcaption>
-        </figure>
-      </div>
+          <div>
+            <Picture src={`radar-view/${id}-height.png`} alt="Radar map of distance against up-and-down angle for the same moment." />
+            <span>Distance and up-and-down angle</span>
+          </div>
+        </div>
+        <figcaption aria-live="polite">{scene.note}</figcaption>
+      </figure>
     </div>
   )
 }

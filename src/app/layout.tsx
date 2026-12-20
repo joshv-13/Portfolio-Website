@@ -8,16 +8,16 @@ import { SITE_URL } from '@/lib/site'
 const mona = Mona_Sans({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], variable: '--font-mona' })
 
 const description =
-  'Josh Visser is a master’s student at the University of Waterloo building radar sensors that notice people without watching them.'
+  'Portfolio of Josh Visser, a master’s student in Electrical and Computer Engineering at the University of Waterloo working on radar sensing.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: 'Josh Visser, radar sensing researcher', template: '%s | Josh Visser' },
+  title: { default: 'Josh Visser', template: '%s | Josh Visser' },
   description,
   openGraph: {
     type: 'website',
     siteName: 'Josh Visser',
-    title: 'Josh Visser, radar sensing researcher',
+    title: 'Josh Visser',
     description,
     images: [{ url: `${SITE_URL}/images/covers/Blind-Corner-Sensing.webp`, width: 1672, height: 941 }],
   },

@@ -17,39 +17,30 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <div className="hero-text">
-          <h1>I build sensors that notice people without watching them.</h1>
-          <p>
-            I’m Josh Visser, a master’s student in electrical and computer engineering at the
-            University of Waterloo. I use radar to detect falls in care homes, see around blind
-            corners and read hand gestures, with no camera in the room.
-          </p>
-          <div className="button-row">
-            <Link className="button" href="/projects">See my projects</Link>
-            <a className="button is-quiet" href={RESUME}>Read my résumé</a>
-          </div>
-        </div>
-        <div className="hero-photo">
-          <Picture
-            src="biography-home.png"
-            alt="Josh Visser standing beside a canal in Venice"
-            sizes="(min-width: 900px) 42vw, 100vw"
-            priority
-          />
+      <section className="wrap hero">
+        <h1>Josh Visser</h1>
+        <p>
+          I’m a master’s student in Electrical and Computer Engineering at the University of
+          Waterloo, working on radar sensing and electromagnetics with Professor George Shaker.
+          This is where I keep my projects, publications and photos.
+        </p>
+        <div className="button-row">
+          <Link className="button" href="/projects">See my projects</Link>
+          <a className="button is-quiet" href={RESUME}>Read my résumé</a>
         </div>
       </section>
 
       <section className="radar-band">
         <div className="wrap radar-band-grid">
           <div className="radar-band-text">
-            <h2>Same moment, no picture</h2>
+            <h2>Detecting falls with radar</h2>
             <p>
-              Falls often happen in the bathroom, the last place anyone wants a camera. Radar picks
-              up where someone is and how they move, but never records a face.
+              My first research project used a small radar to detect falls and recognize everyday
+              activity for people in long-term care, without a camera. The radar can’t see a face;
+              it only senses where someone is and how they are positioned.
             </p>
             <p>
-              These are real measurements from my research. Tested in three bathrooms, and adapted to
+              These maps are real measurements from that study. Tested in three rooms, and adapted to
               each one, the system recognized activities with about 95 to 98% accuracy.
             </p>
             <Link href="/projects/Activity-Monitoring">Read how it works</Link>
