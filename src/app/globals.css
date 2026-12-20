@@ -282,9 +282,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .about-intro > img { max-width: 22rem; max-height: 30rem; justify-self: end; }
 }
 @media (min-width: 960px) {
-  .about-grid { grid-template-columns: 1fr 1fr; }
-  .about-section { height: 30rem; }
-  .scroll-box { max-height: none; min-height: 0; }
+  /* Skills across the top; experience down the left, as tall as publications and awards together */
+  .about-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "skills skills" "experience publications" "experience awards"; grid-template-rows: auto 24rem 24rem; }
+  #skills { grid-area: skills; }
+  #experience { grid-area: experience; }
+  #publications { grid-area: publications; }
+  #awards { grid-area: awards; }
+  #experience, #publications, #awards { min-height: 0; }
+  .about-grid .scroll-box { max-height: none; min-height: 0; }
+  #skills .scroll-box { overflow: visible; padding-bottom: 1rem; }
+  #skills .skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+  #skills .skills > div + div { margin-top: 0; }
   .timeline > li { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; }
   .timeline-date { padding-top: 0.1rem; }
 }
