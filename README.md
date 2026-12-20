@@ -24,3 +24,9 @@ Put originals in `media/images`, then run `npm run images`. This writes small We
 `public/images`, strips their metadata (including GPS location) and updates `src/data/images.json`.
 Refer to an image by its original name, e.g. `/Portfolio-Website/images/projects/my-project/photo.png`.
 Project card covers are cropped in `scripts/optimize-images.mjs`; add a line there for each new project.
+
+## PDF portfolio
+
+`public/Portfolio_JoshVisser.pdf` is printed from the hidden `/portfolio-print` page, which
+summarizes every project (overview, my part and results). After changing a project, run
+`npm run pdf` (it builds the site and needs Google Chrome) and commit the new PDF.

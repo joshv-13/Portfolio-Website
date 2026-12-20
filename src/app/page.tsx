@@ -4,7 +4,7 @@ import ProjectCard from './components/ProjectCard'
 import RadarField from './components/RadarField'
 import RadarView from './components/RadarView'
 import { getFeaturedProjects } from '@/lib/projects'
-import { EMAIL, RESUME } from '@/lib/site'
+import { EMAIL, PORTFOLIO_PDF, RESUME } from '@/lib/site'
 
 const strip = [
   { file: 'Khao_Lak.jpeg', slug: 'monsoon-light', alt: 'Still lake seen from a wooden boat, Thailand' },
@@ -30,6 +30,7 @@ export default function Home() {
           <div className="button-row">
             <Link className="button" href="/projects">See my projects</Link>
             <a className="button is-quiet" href={RESUME}>Read my résumé</a>
+            <a className="button is-quiet" href={PORTFOLIO_PDF}>Portfolio (PDF)</a>
           </div>
         </div>
       </section>

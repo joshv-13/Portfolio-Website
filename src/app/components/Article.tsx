@@ -19,12 +19,12 @@ export function getHeadings(source: string) {
   })
 }
 
-const components = {
+const makeComponents = (eager = false) => ({
   h2: ({ children }: ComponentProps<'h2'>) => <h2 id={slugify(textOf(children))}>{children}</h2>,
   // Figures open full size, because the small print in plots is unreadable on a phone.
   img: ({ src, alt = '' }: ComponentProps<'img'>) => (
     <a className="figure-link" href={imageUrl(String(src))} target="_blank" rel="noopener">
-      <Picture src={String(src)} alt={alt} sizes="(min-width: 800px) 720px, 100vw" />
+      <Picture src={String(src)} alt={alt} sizes="(min-width: 800px) 720px, 100vw" priority={eager} />
     </a>
   ),
   table: (props: ComponentProps<'table'>) => (
@@ -32,12 +32,13 @@ const components = {
       <table {...props} />
     </div>
   ),
-}
+})
 
-export default function Article({ source }: { source: string }) {
+/** Renders MDX. `eager` loads every figure up front, for printing. */
+export default function Article({ source, eager, className = 'prose' }: { source: string; eager?: boolean; className?: string }) {
   return (
-    <article className="prose">
-      <MDXRemote source={source} components={components} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+    <article className={className}>
+      <MDXRemote source={source} components={makeComponents(eager)} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
     </article>
   )
 }
