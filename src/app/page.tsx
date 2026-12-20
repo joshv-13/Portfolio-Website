@@ -47,7 +47,10 @@ export default function Home() {
               The maps are real measurements from that study. Tested in three rooms, and adapted to
               each one, the system recognized activities with about 95 to 98% accuracy.
             </p>
-            <Link href="/projects/Activity-Monitoring">Read how it works</Link>
+            <p className="radar-band-links">
+              <Link href="/projects/Activity-Monitoring">Read about the study</Link>
+              <Link href="/projects#how-radar-works">See how FMCW radar works</Link>
+            </p>
           </div>
           <RadarView />
         </div>

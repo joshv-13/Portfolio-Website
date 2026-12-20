@@ -126,6 +126,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .radar-band-grid { display: grid; gap: 2rem clamp(2rem, 6vw, 5rem); }
 .radar-band-text { max-width: 34em; }
 .radar-band-text p { margin-block: 1rem; }
+.radar-band-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 
 .rv { min-width: 0; }
 .rv-picker { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
@@ -291,3 +292,55 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .contact-links span { color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Interactive FMCW tutorial */
+.fmcw { margin-block: 2rem var(--section); padding: clamp(1.25rem, 3.5vw, 2.25rem); background: var(--tint); border-radius: 0.75rem; }
+.eyebrow { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
+.fmcw-intro { max-width: 42em; }
+.fmcw-intro h2 { margin-top: 0.35rem; }
+.fmcw-intro p:last-child { margin-top: 0.75rem; }
+.fmcw-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.fmcw-tabs button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1rem 0 0.5rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-weight: 550; cursor: pointer; }
+.fmcw-tabs button:hover { border-color: var(--chalk); }
+.fmcw-tabs button[aria-selected="true"] { background: var(--midnight); border-color: var(--midnight); color: #fff; }
+.fmcw-num { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--tint); color: var(--midnight); font-size: 0.85rem; font-weight: 700; }
+.fmcw-tabs button[aria-selected="true"] .fmcw-num { background: var(--chalk-pale); }
+.fmcw-panel { display: grid; gap: 1.5rem 2.5rem; margin-top: 1.5rem; }
+.fmcw-text h3 { font-size: 1.2rem; }
+.fmcw-text p { margin-top: 0.75rem; max-width: 36em; }
+.fmcw-figure { margin: 0; padding: 1rem; background: #fff; border: 1px solid var(--line); border-radius: 0.5rem; min-width: 0; }
+.fmcw-figure svg { display: block; width: 100%; height: auto; }
+.fmcw-figure figcaption { margin-top: 0.75rem; font-size: 0.9rem; color: var(--muted); min-height: 2.8em; }
+.fmcw-figure figcaption strong { color: var(--ink); }
+.fmcw-controls { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+.fmcw-slider { display: grid; grid-template-columns: 5rem minmax(0, 1fr) 8.5rem; align-items: center; gap: 0.75rem; }
+.fmcw-slider label { font-weight: 600; font-size: 0.95rem; }
+.fmcw-slider input { width: 100%; accent-color: var(--blue); min-height: 2.75rem; }
+.fmcw-slider output { font-variant-numeric: tabular-nums; font-size: 0.9rem; color: var(--muted); }
+.fmcw-pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; }
+.fmcw-pager .button:disabled { opacity: 0.4; cursor: default; }
+@media (min-width: 900px) { .fmcw-panel { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; } }
+@media (max-width: 479px) { .fmcw-slider { grid-template-columns: 1fr auto; } .fmcw-slider input { grid-column: 1 / -1; grid-row: 2; } }
+.fmcw svg text { font-size: 12px; fill: var(--muted); font-family: inherit; }
+.fmcw .fmcw-label { font-size: 12.5px; fill: var(--ink); font-weight: 550; }
+.fmcw-axes line { stroke: var(--ink); stroke-width: 1; }
+.fmcw .fmcw-grid { stroke: var(--line); stroke-width: 1; }
+.fmcw-tx { stroke: var(--blue); stroke-width: 2.5; }
+.fmcw-rx { stroke: #c2703a; stroke-width: 2.5; stroke-dasharray: 7 5; }
+.fmcw-beat { stroke: var(--midnight); stroke-width: 1.5; }
+.fmcw .fmcw-note { fill: var(--ink); font-size: 12px; }
+.fmcw-legend text { fill: var(--ink); }
+.fmcw-static { fill: var(--line); }
+.fmcw-static-dot { fill: var(--chalk); }
+.fmcw-target { fill: #c2703a; }
+.fmcw-phasor-ring { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.fmcw-phasor { stroke: var(--blue); stroke-width: 2.5; stroke-linecap: round; }
+.fmcw-wave { stroke: var(--chalk); stroke-width: 2; }
+.fmcw-arrow { stroke: #c2703a; stroke-width: 2.5; }
+.fmcw-head { fill: #c2703a; }
+.fmcw-board { fill: var(--midnight); }
+.fmcw-antenna { fill: #d9b35a; }
+@media (max-width: 599px) {
+  .fmcw-figure { padding: 0.75rem 0.5rem; }
+  .fmcw svg text, .fmcw .fmcw-note, .fmcw .fmcw-label { font-size: 17px; }
+}
