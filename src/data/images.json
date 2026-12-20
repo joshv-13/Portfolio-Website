@@ -486,41 +486,61 @@
  "radar-view/fall-height.png": {
   "src": "radar-view/fall-height.webp",
   "w": 400,
-  "h": 760
+  "h": 640
+ },
+ "radar-view/fall-photo.png": {
+  "src": "radar-view/fall-photo.webp",
+  "w": 400,
+  "h": 640
  },
  "radar-view/fall-side.png": {
   "src": "radar-view/fall-side.webp",
   "w": 400,
-  "h": 760
+  "h": 640
  },
  "radar-view/mirror-height.png": {
   "src": "radar-view/mirror-height.webp",
   "w": 400,
-  "h": 760
+  "h": 640
+ },
+ "radar-view/mirror-photo.png": {
+  "src": "radar-view/mirror-photo.webp",
+  "w": 400,
+  "h": 640
  },
  "radar-view/mirror-side.png": {
   "src": "radar-view/mirror-side.webp",
   "w": 400,
-  "h": 760
+  "h": 640
  },
  "radar-view/walking-height.png": {
   "src": "radar-view/walking-height.webp",
   "w": 400,
-  "h": 760
+  "h": 640
+ },
+ "radar-view/walking-photo.png": {
+  "src": "radar-view/walking-photo.webp",
+  "w": 400,
+  "h": 640
  },
  "radar-view/walking-side.png": {
   "src": "radar-view/walking-side.webp",
   "w": 400,
-  "h": 760
+  "h": 640
  },
  "radar-view/washing-height.png": {
   "src": "radar-view/washing-height.webp",
   "w": 400,
-  "h": 760
+  "h": 640
+ },
+ "radar-view/washing-photo.png": {
+  "src": "radar-view/washing-photo.webp",
+  "w": 400,
+  "h": 640
  },
  "radar-view/washing-side.png": {
   "src": "radar-view/washing-side.webp",
   "w": 400,
-  "h": 760
+  "h": 640
  }
 }

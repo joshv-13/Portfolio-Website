@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Picture from './components/Picture'
 import ProjectCard from './components/ProjectCard'
+import RadarField from './components/RadarField'
 import RadarView from './components/RadarView'
 import { getFeaturedProjects } from '@/lib/projects'
 import { EMAIL, RESUME } from '@/lib/site'
@@ -17,30 +18,33 @@ export default function Home() {
 
   return (
     <>
-      <section className="wrap hero">
-        <h1>Josh Visser</h1>
-        <p>
-          I’m a master’s student in Electrical and Computer Engineering at the University of
-          Waterloo, working on radar sensing and electromagnetics with Professor George Shaker.
-          This is where I keep my projects, publications and photos.
-        </p>
-        <div className="button-row">
-          <Link className="button" href="/projects">See my projects</Link>
-          <a className="button is-quiet" href={RESUME}>Read my résumé</a>
+      <section className="hero">
+        <RadarField />
+        <div className="wrap hero-text">
+          <h1>Josh Visser</h1>
+          <p>
+            I’m a master’s student in Electrical and Computer Engineering at the University of
+            Waterloo, working on radar sensing and electromagnetics with Professor George Shaker.
+            This is where I keep my projects, publications and photos.
+          </p>
+          <div className="button-row">
+            <Link className="button" href="/projects">See my projects</Link>
+            <a className="button is-quiet" href={RESUME}>Read my résumé</a>
+          </div>
         </div>
       </section>
 
       <section className="radar-band">
         <div className="wrap radar-band-grid">
           <div className="radar-band-text">
-            <h2>Detecting falls with radar</h2>
+            <h2>What a camera sees, and what the radar sees</h2>
             <p>
               My first research project used a small radar to detect falls and recognize everyday
               activity for people in long-term care, without a camera. The radar can’t see a face;
               it only senses where someone is and how they are positioned.
             </p>
             <p>
-              These maps are real measurements from that study. Tested in three rooms, and adapted to
+              The maps are real measurements from that study. Tested in three rooms, and adapted to
               each one, the system recognized activities with about 95 to 98% accuracy.
             </p>
             <Link href="/projects/Activity-Monitoring">Read how it works</Link>
