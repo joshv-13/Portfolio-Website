@@ -1,9 +1,8 @@
 {
  "biography-home.png": {
   "src": "biography-home.webp",
-  "w": 1024,
-  "h": 1536,
-  "small": "biography-home-800.webp"
+  "w": 844,
+  "h": 1460
  },
  "covers/Activity-Monitoring.png": {
   "src": "covers/Activity-Monitoring.webp",
