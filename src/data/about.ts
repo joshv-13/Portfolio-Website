@@ -159,7 +159,8 @@ export const awards = [
 ]
 
 export const skills = [
-  { group: 'Programming', items: 'Python (Keras, TensorFlow, OpenCV, NumPy, scikit-learn), MATLAB, basic C' },
+  { group: 'Programming', items: 'Python (PyTorch, Keras, TensorFlow, OpenCV, NumPy, scikit-learn), MATLAB, basic C' },
+  { group: 'RF and electromagnetics', items: 'mmWave FMCW radar, antenna and reflectarray design, Ansys HFSS, Ansys Perceive EM, Keysight ADS and Momentum' },
   { group: 'Electronics', items: 'Digital circuit design, PCB layout, Altium, LTspice, debugging' },
   { group: 'Mechanical', items: 'SolidWorks, rapid prototyping, soldering, 3D printing' },
 ]

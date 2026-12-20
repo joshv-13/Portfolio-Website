@@ -34,11 +34,11 @@
   "h": 576,
   "small": "covers/Multi-Radar-800.webp"
  },
- "covers/Radar-Camera-Digital-Twin.png": {
-  "src": "covers/Radar-Camera-Digital-Twin.webp",
-  "w": 1672,
-  "h": 941,
-  "small": "covers/Radar-Camera-Digital-Twin-800.webp"
+ "covers/Patch-Array-Antenna.png": {
+  "src": "covers/Patch-Array-Antenna.webp",
+  "w": 1254,
+  "h": 705,
+  "small": "covers/Patch-Array-Antenna-800.webp"
  },
  "covers/summitsafe-boot.png": {
   "src": "covers/summitsafe-boot.webp",
@@ -196,6 +196,12 @@
   "h": 1500,
   "small": "photography/whistler-800.webp"
  },
+ "projects/blind-corner-sensing/corner-reflector-snr.png": {
+  "src": "projects/blind-corner-sensing/corner-reflector-snr.webp",
+  "w": 2000,
+  "h": 922,
+  "small": "projects/blind-corner-sensing/corner-reflector-snr-800.webp"
+ },
  "projects/blind-corner-sensing/coverage-concept.png": {
   "src": "projects/blind-corner-sensing/coverage-concept.webp",
   "w": 957,
@@ -207,11 +213,11 @@
   "h": 941,
   "small": "projects/blind-corner-sensing/hero-800.webp"
  },
- "projects/blind-corner-sensing/intersection-trials.png": {
-  "src": "projects/blind-corner-sensing/intersection-trials.webp",
-  "w": 1560,
-  "h": 870,
-  "small": "projects/blind-corner-sensing/intersection-trials-800.webp"
+ "projects/blind-corner-sensing/intersection-setup.png": {
+  "src": "projects/blind-corner-sensing/intersection-setup.webp",
+  "w": 1192,
+  "h": 890,
+  "small": "projects/blind-corner-sensing/intersection-setup-800.webp"
  },
  "projects/blind-corner-sensing/micro-doppler.png": {
   "src": "projects/blind-corner-sensing/micro-doppler.webp",
@@ -376,35 +382,23 @@
   "h": 1710,
   "small": "projects/multi-radar/testing-800.webp"
  },
- "projects/radar-camera-digital-twin/hero.png": {
-  "src": "projects/radar-camera-digital-twin/hero.webp",
-  "w": 1672,
-  "h": 941,
-  "small": "projects/radar-camera-digital-twin/hero-800.webp"
+ "projects/patch-array-antenna/axial-ratio.png": {
+  "src": "projects/patch-array-antenna/axial-ratio.webp",
+  "w": 1210,
+  "h": 364,
+  "small": "projects/patch-array-antenna/axial-ratio-800.webp"
  },
- "projects/radar-camera-digital-twin/linked-observations.png": {
-  "src": "projects/radar-camera-digital-twin/linked-observations.webp",
-  "w": 1350,
-  "h": 975,
-  "small": "projects/radar-camera-digital-twin/linked-observations-800.webp"
+ "projects/patch-array-antenna/geometry.png": {
+  "src": "projects/patch-array-antenna/geometry.webp",
+  "w": 1254,
+  "h": 1254,
+  "small": "projects/patch-array-antenna/geometry-800.webp"
  },
- "projects/radar-camera-digital-twin/timing.png": {
-  "src": "projects/radar-camera-digital-twin/timing.webp",
-  "w": 2000,
-  "h": 1143,
-  "small": "projects/radar-camera-digital-twin/timing-800.webp"
- },
- "projects/radar-camera-digital-twin/viewpoint-geometry.png": {
-  "src": "projects/radar-camera-digital-twin/viewpoint-geometry.webp",
-  "w": 1446,
-  "h": 630,
-  "small": "projects/radar-camera-digital-twin/viewpoint-geometry-800.webp"
- },
- "projects/radar-camera-digital-twin/workflow.png": {
-  "src": "projects/radar-camera-digital-twin/workflow.webp",
-  "w": 2000,
-  "h": 1143,
-  "small": "projects/radar-camera-digital-twin/workflow-800.webp"
+ "projects/patch-array-antenna/rhcp-gain.png": {
+  "src": "projects/patch-array-antenna/rhcp-gain.webp",
+  "w": 1210,
+  "h": 364,
+  "small": "projects/patch-array-antenna/rhcp-gain-800.webp"
  },
  "projects/summitsafe/architecture.png": {
   "src": "projects/summitsafe/architecture.webp",
@@ -459,11 +453,11 @@
   "h": 807,
   "small": "projects/touchless-access-reflectarray/reflectarray-design-800.webp"
  },
- "projects/video-to-virtual-radar/classifier.png": {
-  "src": "projects/video-to-virtual-radar/classifier.webp",
-  "w": 2000,
-  "h": 1143,
-  "small": "projects/video-to-virtual-radar/classifier-800.webp"
+ "projects/video-to-virtual-radar/confusion-change.png": {
+  "src": "projects/video-to-virtual-radar/confusion-change.webp",
+  "w": 1035,
+  "h": 534,
+  "small": "projects/video-to-virtual-radar/confusion-change-800.webp"
  },
  "projects/video-to-virtual-radar/hero.png": {
   "src": "projects/video-to-virtual-radar/hero.webp",
@@ -471,17 +465,16 @@
   "h": 941,
   "small": "projects/video-to-virtual-radar/hero-800.webp"
  },
- "projects/video-to-virtual-radar/results.png": {
-  "src": "projects/video-to-virtual-radar/results.webp",
-  "w": 2000,
-  "h": 1077,
-  "small": "projects/video-to-virtual-radar/results-800.webp"
+ "projects/video-to-virtual-radar/pipeline.png": {
+  "src": "projects/video-to-virtual-radar/pipeline.webp",
+  "w": 1131,
+  "h": 353,
+  "small": "projects/video-to-virtual-radar/pipeline-800.webp"
  },
- "projects/video-to-virtual-radar/workflow.png": {
-  "src": "projects/video-to-virtual-radar/workflow.webp",
-  "w": 2000,
-  "h": 1143,
-  "small": "projects/video-to-virtual-radar/workflow-800.webp"
+ "projects/video-to-virtual-radar/scattering-randomizer.png": {
+  "src": "projects/video-to-virtual-radar/scattering-randomizer.webp",
+  "w": 705,
+  "h": 685
  },
  "radar-view/fall-height.png": {
   "src": "radar-view/fall-height.webp",

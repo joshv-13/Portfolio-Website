@@ -1,7 +1,7 @@
 ---
 title: "Blind Corner Sensing System for Smart Factory Applications"
 tag: "RIS Sensing"
-date: "2026-11-06"
+date: "2026-11-29"
 featured: true
 excerpt: A compact 60 GHz radar and fixed printed reflectarray combine forward and rear-side sensing for human–robot monitoring at blind corridor intersections.
 image: "/Portfolio-Website/images/projects/blind-corner-sensing/hero.png"
@@ -48,78 +48,67 @@ The printed phase pattern compensates for the curved illumination from the nearb
 
 ## Experimental Setup & Data Collection
 
-The radar uses **one transmit channel and three receive channels**, sweeping approximately **58.25–63.25 GHz**. Its roughly **5 GHz bandwidth** gives a nominal **3 cm range resolution**. Each frame contains **64 chirps**, with **134 samples per chirp**, at approximately **12.94 frames per second**.
+The radar uses **one transmit channel and three receive channels**, sweeping **58.0–63.5 GHz**. The **5.5 GHz bandwidth** gives a nominal **2.7 cm range resolution**. Each frame contains **64 chirps of 734 samples** at about **12.94 frames per second**; a subset of recordings used a 5 GHz sweep and 667 samples per chirp.
 
-The evaluation progressed through three stages:
+The experiments answer four questions in order:
 
-1. **System characterization:** approach–retreat measurements to examine usable range and angular response, plus matched hardware comparisons.
-2. **Application sensing:** repeated entry/exit trials and extended human and robot motion recordings for tracking and classification.
-3. **Blind-corner trials:** human and robot approaches from the forward and rear regions at an indoor intersection, with three repetitions of each condition for **12 trials in total**.
+1. **Can the module see the rear region?** A stationary corner reflector at 0°, 20°, 40° and 60° and 1–5 m, measured with the radar–RIS module, a same-size copper sheet, and the radar alone. Human and robot approach–retreat sweeps along fixed paths from 60° to −60°.
+2. **What does the surface cost the forward view?** The same corner-reflector comparison in the radar's direct field of view.
+3. **Is the redirected path rich enough to use?** Randomized human and robot motion recorded separately through both paths, for tracking, apparent angle, and classification.
+4. **Does it work at a real corner?** **30 entry trials** at an indoor blind intersection: the robot and each of two participants entering five times from each side.
 
-Application measurements used **one human participant and one robot**, so the results characterize the tested setup rather than generalization across workers, robot platforms, or factories.
+Three participants and one mobile robot, a Clearpath Husky A300, took part in the open-space recordings.
+
+![Indoor blind intersection used for the entry trials, with the forward and RIS-assisted sensing regions](/Portfolio-Website/images/projects/blind-corner-sensing/intersection-setup.png)
+*The indoor intersection. The direct view (red) covers one corridor and the fixed RIS-redirected view (blue) the other; the shading is illustrative.*
 
 ---
 
 ## Signal Processing Pipeline
 
-The application pipeline extracts both position-related information and motion structure:
+All experiments share one range-processing front end:
 
 1. Remove the fast-time mean, apply a Hann window, and compute the **range FFT**.
-2. Detect candidate targets using range-dependent background and local-contrast checks, with continuity filtering for the selected range track.
-3. Extract complex samples around the detected target range.
-4. Apply chirp-to-chirp **moving-target indication (MTI)** and a Doppler FFT to obtain target-gated micro-Doppler profiles.
-5. Estimate the dominant Doppler centroid, align the profiles to it, and normalize their power.
-6. Classify temporal variation in the aligned profiles and calculate apparent azimuth from receiver phase relationships.
+2. Detect one target per frame against a 20th-percentile temporal background and a local range reference, preferring candidates near the previous estimate.
+3. Apply chirp-to-chirp **moving-target indication (MTI)** at the target bin and its neighbors, then a Doppler FFT.
+4. Align each Doppler profile to its bulk-velocity centroid and normalize its power.
+5. Over **20-frame windows**, take the temporal variance of each relative-velocity bin as the feature vector.
+6. Estimate apparent azimuth from the phase difference of one receiver pair, discarding incoherent frames.
 
-Centroid alignment reduces the influence of bulk translation, helping expose differences between articulated walking motion and predominantly rigid robot motion. For the reflected path, the measured angle is an **apparent arrival angle**, not a direct measurement of the target's physical bearing behind the module.
+Centroid alignment removes bulk translation, exposing the difference between articulated walking and a rigid robot body. For the redirected path, the measured angle describes the return leaving the RIS, **not the physical bearing of the target** behind the module.
 
 ---
 
 ## Human–Robot Motion Classification
 
-Human walking produces a broader, time-varying Doppler structure as different body parts move at different velocities. The robot example has a narrower, more stable ridge around its motion centroid.
+Human walking produces a broader, time-varying Doppler structure as different body parts move at different velocities. The robot has a narrower, more stable ridge around its motion centroid.
 
 ![Centroid-aligned micro-Doppler examples for human and robot movement](/Portfolio-Website/images/projects/blind-corner-sensing/micro-doppler.png)
-*Human motion on the left and robot motion on the right. These normalized examples emphasize relative spectral structure, not absolute received-power differences.*
+*Human motion on the left and robot motion on the right. These normalized examples emphasize relative spectral structure, not absolute received power.*
 
-The classifier uses **temporal variance across relative-velocity bins** over **16-frame windows**, advanced by four frames. Standardized features feed an **RBF support vector machine**. Grouped cross-validation keeps all windows from a recording in the same fold.
+Standardized features feed an **RBF support vector machine**, cross-validated by recording so that windows from one recording never appear in both training and test folds. It was trained on 16 labeled recordings, 9 human and 7 robot.
 
-| True class | Evaluated windows | Correct predictions | Recall |
+| Evaluation | Window accuracy | Human recall | Robot recall |
 | --- | ---: | ---: | ---: |
-| Human | 642 | 642 | 100.0% |
-| Robot | 778 | 654 | 84.1% |
+| All recordings | 82.0% | 87.4% | 73.0% |
+| Direct view | 84.5% | 87.9% | 74.6% |
+| Through the RIS | **79.6%** | 86.7% | 72.3% |
 
-The displayed evaluation contains **1,296 correct predictions out of 1,420 windows**, giving approximately **91.3% accuracy**. All 124 errors are robot windows classified as human. These are window-level results from the recorded subjects, not independent-person or unseen-robot validation.
-
----
-
-## Results: Range, Tracking & Blind-Corner Trials
-
-- **Human detection:** approximately **5 m** along the RIS-assisted path; the illustrated angular experiment reaches **4.69 m at 40°**.
-- **Robot detection:** approximately **6 m** along the RIS-assisted path, as reported in the paper.
-- **Forward sensing retained:** robot range tracks and changing apparent azimuth remain observable with the reflectarray installed.
-- **Combined outputs:** four representative intersection trials show accepted range tracks, apparent angles, and human–robot predictions together.
-
-![Four blind-corner trials showing range tracks and apparent azimuth colored by predicted target type](/Portfolio-Website/images/projects/blind-corner-sensing/intersection-trials.png)
-*Red overlays indicate tracked range. Blue and orange angle markers indicate human and robot predictions; gray markers represent uncertain or unclassified estimates. Prediction colors are not ground-truth labels.*
-
-The illustrated trials demonstrate the combined sensing outputs. Gaps in the accepted detections or angle estimates do not establish that a corridor is empty, and the plots do not independently establish classification accuracy for the intersection scenario.
+Across **2,715 windows**, a majority vote classifies all 16 recordings correctly, and most errors are robot windows called human. The key result is that the redirected path keeps the information: recordings made through the RIS are classified nearly as well as the direct view. Folds are grouped by recording, not by person, so these figures describe separability for the measured people and robot, not generalization to new ones.
 
 ---
 
-## Hardware Comparison
+## Results: Rear Coverage, Forward Cost & Blind-Corner Trials
 
-The paper reports the following target-return contrasts using a **shared full-recording RIS reference**:
+![Corner-reflector SNR versus angle for radar + RIS, radar + metal sheet, and radar only, forward and rear regions](/Portfolio-Website/images/projects/blind-corner-sensing/corner-reflector-snr.png)
+*Clutter-removed corner-reflector SNR per nominal range, forward region on top and rear region below. Each value is one reflector placement.*
 
-| Configuration | Rear-section contrast | Forward-section contrast |
-| --- | ---: | ---: |
-| Radar + fixed RIS | **10.99 dB** | 13.97 dB |
-| Radar only | 7.50 dB | **20.49 dB** |
-| Radar + metal sheet | 5.97 dB | 6.18 dB |
+- **Rear coverage:** the bare radar cannot separate the reflector from the empty scene at 0–40° in the rear region. With the RIS, the same positions gain **33–41 dB** of SNR, and the reflector stays detectable out to 5 m.
+- **Forward cost:** radar only gives the strongest forward return, by a median of 12.9 dB over the RIS module. The RIS costs far less than the metal sheet, giving the higher SNR at **11 of 14** forward positions and exceeding it by 12.5 dB on average over 0–40° and 1–3 m.
+- **People and robots:** through the redirected path, people are detected to **4.2–4.4 m** along both ±40° directions and the robot to about **5.3 m**. The mirror lobe of the binary aperture explains why both sides of broadside are favored.
+- **Real intersection:** all **30 entry trials** were detected. Rear-entry robots were first detected at 4.5 ± 0.8 m, comparable to the direct view, while rear-entry people were picked up closer, at 2.1 ± 0.8 m. **94–100%** of human windows were classified correctly; robot windows 60–69%, with large trial-to-trial variation.
 
-In the rear straight section, the RIS configuration exceeds radar only by **3.49 dB** and the metal sheet by **5.02 dB**. Radar only produces the strongest forward-section ratio, while the RIS configuration has the lowest estimated background in both sections.
-
-This is a coverage trade-off: the surface improves the reported rear-section response while preserving useful forward sensing. The contrasts describe the complete tested configurations and their processing references; they are **not calibrated SNR or sensitivity gains**, nor an isolated measurement of the binary phase pattern's contribution.
+Of the configurations tested, only the radar–RIS module gives the radar a usable second view without giving up most of the first. The module does not yet decide which corridor an unknown return came from; approach regions in the trials come from the protocol.
 
 ---
 
@@ -135,6 +124,6 @@ This is a coverage trade-off: the surface improves the reported rear-section res
 
 ## Research Context
 
-Based on *Radar–RIS Node for Complementary Indoor Coverage: Human and Robot Sensing at Corridor Intersections*, by Amirbahador Mansoori, Josh Visser, Kirolos Sedra, Raafat R. Mansour, and George Shaker, University of Waterloo.
+Based on *Radar–RIS Node for Complementary Coverage: Human and Robot Sensing at Corridor Intersections*, by Amirbahador Mansoori, Josh Visser, Kirolos Sedra, Raafat R. Mansour, and George Shaker, University of Waterloo.
 
 Figures are adapted from the supplied manuscript. The date above is the portfolio entry date, not a publication date.

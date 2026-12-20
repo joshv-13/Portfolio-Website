@@ -43,55 +43,63 @@ export default function AboutPage() {
         <Picture src="biography-home.png" alt="Josh Visser in Venice" sizes="(min-width: 800px) 36vw, 100vw" priority />
       </section>
 
-      <section id="publications" className="about-section">
-        <h2>Publications</h2>
-        <ul className="entries">
-          {publications.map((p) => (
-            <li key={p.title}>
-              <h3>{p.link ? <a href={p.link} target="_blank" rel="noopener noreferrer">{p.title}</a> : p.title}</h3>
-              {p.authors && <Authors names={p.authors} />}
-              <p>{p.venue}</p>
-            </li>
-          ))}
-        </ul>
+      <section id="skills" className="about-section">
+        <h2>Skills</h2>
+        <div className="scroll-box" tabIndex={0} role="region" aria-label="Skills">
+          <dl className="skills">
+            {skills.map((s) => <div key={s.group}><dt>{s.group}</dt><dd>{s.items}</dd></div>)}
+          </dl>
+        </div>
       </section>
 
       <section id="experience" className="about-section">
         <h2>Experience</h2>
-        <ol className="entries timeline">
-          {experience.map((item) => (
-            <li key={item.date + item.title}>
-              <p className="timeline-date">{item.date}</p>
-              <div>
-                <h3>{item.title}</h3>
-                <p className="muted">{item.org}</p>
-                <ul>{item.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="scroll-box" tabIndex={0} role="region" aria-label="Experience">
+          <ol className="entries timeline">
+            {experience.map((item) => (
+              <li key={item.date + item.title}>
+                <p className="timeline-date">{item.date}</p>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p className="muted">{item.org}</p>
+                  <ul>{item.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="publications" className="about-section">
+        <h2>Publications</h2>
+        <div className="scroll-box" tabIndex={0} role="region" aria-label="Publications">
+          <ul className="entries">
+            {publications.map((p) => (
+              <li key={p.title}>
+                <h3>{p.link ? <a href={p.link} target="_blank" rel="noopener noreferrer">{p.title}</a> : p.title}</h3>
+                {p.authors && <Authors names={p.authors} />}
+                <p>{p.venue}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section id="awards" className="about-section">
         <h2>Awards and scholarships</h2>
-        <ul className="entries timeline">
-          {awards.map((a) => (
-            <li key={a.title}>
-              <p className="timeline-date">{a.year}</p>
-              <div>
-                <h3>{a.title}</h3>
-                <p className="muted">{a.summary}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="skills" className="about-section">
-        <h2>Skills</h2>
-        <dl className="skills">
-          {skills.map((s) => <div key={s.group}><dt>{s.group}</dt><dd>{s.items}</dd></div>)}
-        </dl>
+        <div className="scroll-box" tabIndex={0} role="region" aria-label="Awards and scholarships">
+          <ul className="entries timeline">
+            {awards.map((a) => (
+              <li key={a.title}>
+                <p className="timeline-date">{a.year}</p>
+                <div>
+                  <h3>{a.title}</h3>
+                  <p className="muted">{a.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     </div>
   )

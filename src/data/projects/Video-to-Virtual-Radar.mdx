@@ -1,146 +1,102 @@
 ---
-title: "From Video to Virtual Radar: Gesture Recognition with Digital Twins"
+title: "Narrowing the Sim-to-Real Gap: Radar Gesture Recognition with Digital Twins"
 tag: "Radar Digital Twins"
-date: "2026-11-06"
+date: "2026-12-07"
 featured: true
-excerpt: A video-to-simulation workflow combines reconstructed human motion, motion diffusion, electromagnetic simulation, and domain-aware learning to improve radar gesture recognition with limited real training data.
+excerpt: A video-to-radar digital twin, calibrated with a few real recordings, lifts gesture recognition on six unseen people from 0.37 to 0.86 macro-F1.
 image: "/Portfolio-Website/images/projects/video-to-virtual-radar/hero.png"
-tech: [Digital Twins, Radar Simulation, Perceive EM, GVHMR, SinMDM, Motion Diffusion, PyTorch, CNN, Domain Adaptation, Python]
+tech: [Digital Twins, Radar Simulation, Ansys Perceive EM, GVHMR, SinMDM, 60 GHz FMCW Radar, Capon Beamforming, PyTorch, CNN–LSTM, Sim-to-Real Transfer]
 ---
 
 ## Overview
 
-Collecting radar training data for every person, gesture, and sensor placement is expensive. I built a workflow that starts with an ordinary video demonstration and turns it into controllable synthetic radar training examples.
+Radar can recognize how people move without a camera, but a learned model needs labeled data, and the most important cases (falls, hazardous movements, rare events) are unsafe or impractical to record. A **digital twin** that combines human motion with electromagnetic simulation can generate that data, but only if what it produces looks like what a real sensor measures.
 
-The pipeline reconstructs articulated human motion, generates related motion variants, places them in randomized electromagnetic scenes, and extracts radar features for machine learning. It connects **GVHMR**, **SinMDM**, and **Perceive EM** through explicit coordinate, skeleton, and timing conventions.
+I built a twin that turns ordinary video of a gesture into simulated radar data, then asked a narrower question: **where exactly does the simulation differ from measurement, and can a handful of real recordings close that gap?**
 
-In the paper's reported seven-method comparison, **domain-adversarial training achieved 62.23% accuracy on 12,000 real test recordings**, compared with **46.13% for real-only training**. The reported gain is **16.09 percentage points**, calculated from the unrounded experiment values.
-
-![Video-to-virtual-radar workflow, from motion reconstruction to real-radar evaluation](/Portfolio-Website/images/projects/video-to-virtual-radar/workflow.png)
-*Workflow schematic created from the paper. Video reconstruction, motion generation, and electromagnetic simulation run offline; real radar recordings support training and evaluation.*
+The answer was that range and Doppler already agree. The gap lies in the **angle and phase across the receivers**, and it comes mostly from how the person scatters the wave. Calibrating the twin with the same 50 recordings per gesture that train the classifier raised recognition on six unseen people from **0.37 to 0.86 macro-F1**.
 
 ---
 
 ## What I Built
 
-- A **video-to-animation bridge** that retargets reconstructed body motion to a simulator-compatible skeleton
-- A **single-motion diffusion workflow** for generating variations of each source gesture
-- A reproducible **Perceive EM scene generator** with motion, placement, orientation, and requested body-scale variation
-- Processing for **azimuth, elevation, and Doppler spectrograms** from coherent simulated responses
-- A **three-branch CNN** and a comparison runner for seven training strategies
-- Checks for skeleton compatibility, playback timing, data overlap, and physical feature axes
+- A **video-to-radar pipeline**: monocular video is reconstructed into body motion with **GVHMR**, retargeted to a body mesh with realistically sized hands, and varied with **SinMDM** motion diffusion.
+- Electromagnetic simulation in **Ansys Perceive EM**, a GPU shooting-and-bouncing-ray solver, returning the raw multichannel ADC of a **60 GHz Infineon BGT60TR13C** (one transmitter, three receivers).
+- **15 paired recordings**, captured with the same radar and a camera, that drive the twin with the measured motion so simulation and measurement show exactly the same gesture.
+- Two calibration methods, a **scattering randomizer** and a **background transplant**, plus background mixing in the real training data.
+- A **CNN–LSTM** classifier on range–Doppler, range–azimuth and range–elevation maps, evaluated on a public dataset of five gestures from eight people.
 
-The contribution is the engineering of the complete data-generation and learning chain, rather than a new pose-recovery model or diffusion architecture.
-
----
-
-## From Video to Articulated Motion
-
-The source video is normalized to **30 frames per second** before GVHMR reconstructs world-grounded body motion. An adapter uses **22 SMPL-X body joints**, converts the reconstruction into the simulator's coordinate frame, and aligns it with a compatible template skeleton.
-
-Retargeting preserves the template's bone lengths and joint hierarchy. The exported **COLLADA animation** retains mesh associations and replaces the motion payload; its **DAEZ** container is a compressed DAE archive.
-
-Preserving physical playback time is essential. A gesture played too quickly may look plausible but produce the wrong radial velocity and Doppler signature. The simulation samples **100 frames at 33 Hz**, spanning **3.0 seconds from the first sample to the last**.
+![Video-to-radar twin for one Push recording, from video frame to simulated range–Doppler map](/Portfolio-Website/images/projects/video-to-virtual-radar/pipeline.png)
+*One Push recording: (a) video frame, (b) reconstructed motion on the simulator mesh, (c) ray-tracing simulation of the three-receiver radar, (d) simulated range–Doppler map and Doppler–time signature.*
 
 ---
 
-## Generating Motion & Scene Diversity
+## Where Simulation and Measurement Differ
 
-SinMDM learns local temporal structure from a single source animation and generates related motion sequences. The bridge restores fixed nonroot offsets after generation, preserving bone lengths while allowing poses and trajectories to vary.
+Because the paired recordings drive the twin with the measured motion and placement, any remaining difference comes from the simulation itself, not from how the gesture was performed.
 
-The configured generator requests **50 motion variants per gesture** and cycles through them with **ten randomized placements per variant**:
+| Domain | Metric | Twin vs. measured |
+| --- | --- | ---: |
+| Doppler | Doppler–time correlation | 0.90 |
+| Range | Range-profile correlation | 0.88 |
+| Noise floor | Out-of-band level | −19 vs. −21 dB |
+| Azimuth | Angle–time correlation | 0.71 |
+| Elevation | Angle–time correlation | **0.09** |
+| Phase | Spread across receiver pairs | 24/12/21° vs. 48/16/53° |
 
-| Configuration | Value |
-| --- | --- |
-| Gesture classes | Push, swipe left, swipe right, swipe up, swipe down |
-| Motion variants | 50 per class |
-| Geometric draws | 10 per variant |
-| Configured trials | 500 per class; 2,500 total |
-| Frames per trial | 100 |
-| Horizontal position offsets | ±0.1 m independently along two axes |
-| Yaw variation | ±10° around the nominal orientation |
-| Requested body scale | 0.8–1.2 |
+**Range and Doppler agree** once white noise is added at the measured SNR. **The angle maps do not**: elevation hardly follows the measurement at all, and the twin's phase spread is half to three quarters of the real one.
 
-These are **configured generation settings**, conditional on jobs completing. The supplied results do not establish which motion checkpoint or synthetic dataset size produced the reported comparison. Variants from one source also do not replace independent people or motion demonstrations.
-
-The scene generator uses free space in the supplied configuration. A room is optional but disabled, so this experiment does not establish robustness to realistic indoor clutter and multipath.
+Timing and position error do not explain it. No time shift helps by more than 1°, and hand-position errors would need to reach 23–36 cm to reproduce the measured spread, several times what monocular reconstruction gets wrong. The remaining cause is **scattering**: a real hand, arm and body are extended, deforming scatterers, and the twin's rigid mesh in free space reproduces none of that. The gap is largest in elevation, along which the body extends.
 
 ---
 
-## Electromagnetic Simulation & Radar Features
+## Calibrating the Twin with a Few Real Recordings
 
-Perceive EM evaluates the articulated person–radar scene and returns **coherent range–Doppler responses**. The supplied workflow consumes those responses directly; it does not explicitly save or simulate raw ADC signals in the generator.
+**Scattering randomizer.** Rather than modelling skin, clothing and fingers geometrically, I overlay their statistics on the clean simulation: each receiver's signal is multiplied by a sum of eight virtual scattering centres around the person, with slowly varying random amplitudes. The scattered fraction, angular spread and correlation time are fitted so the twin's phase statistics match the training user's recordings.
 
-The real-data acquisition target is an **Infineon BGT60TR13C**, with a **58.5–62.5 GHz band**, **three receivers**, **32 chirps**, and **64 ADC samples per chirp**. Simulation waveform and antenna definitions come from an external device JSON and require independent verification against that target.
+![Scattering randomization on held-out paired recordings, showing coherence, phase and moment loss](/Portfolio-Website/images/projects/video-to-virtual-radar/scattering-randomizer.png)
+*On held-out paired recordings, the randomizer moves the twin's phase statistics onto the measurement and lowers the fitting loss threefold.*
 
-The processor produces three complementary views:
+**What the background measures.** The frames around a gesture are not empty: they hold the person at rest, their sway, the room's multipath and the receiver noise. A linear classifier can predict the gesture from these idle frames alone (0.57–0.82 accuracy within a user against 0.20 chance), and that link depends mostly on the participant, barely on the room.
 
-- **Doppler:** power combined across retained range bins and receivers to describe radial motion over time.
-- **Azimuth:** diagonally loaded Capon processing to describe horizontal angular structure.
-- **Elevation:** the corresponding vertical angular representation.
+**Background transplant.** For every simulated trial I take the idle background of a real training recording, chosen independently of the simulated gesture, and add it to the simulated signal. The twin then carries a real background with its true inter-receiver phase, and every background appears under every label.
 
-The angle branch applies complex differencing across successive response frames, making inter-frame phase consistency important. Coordinate signs, channel ordering, and physical time must agree across reconstruction, simulation, and feature extraction.
-
----
-
-## Machine Learning Approach
-
-Each feature view enters its own CNN branch. The three branches are concatenated into a shared **128-dimensional embedding**, followed by a five-class prediction head.
-
-![Three-branch classifier with optional domain-adversarial training](/Portfolio-Website/images/projects/video-to-virtual-radar/classifier.png)
-*Architecture schematic. The domain discriminator and gradient-reversal branch are used during DANN training, not runtime inference.*
-
-I compared seven strategies using this common backbone:
-
-1. **Simulation-only:** train on synthetic examples.
-2. **Real-only:** train using real examples as the baseline.
-3. **Transfer:** pretrain on simulation, then fine-tune on real data.
-4. **Mixed:** jointly train on labeled synthetic and real examples.
-5. **CORAL:** add feature-covariance alignment across domains.
-6. **DANN:** use adversarial domain training to encourage features that transfer between simulation and reality.
-7. **Cross-domain contrastive:** bring same-class synthetic and real embeddings together.
-
-All methods except simulation-only use real training labels and real validation. DANN and CORAL are therefore **target-supervised adaptation experiments** here, rather than demonstrations of adaptation without real labels.
+**Mixing.** A model trained on one person also learns that person's background–gesture shortcut, which does not transfer. Adding the background of a *different* gesture to each real training recording drops the background-only accuracy from 0.68 to 0.36.
 
 ---
 
-## Results on Real Radar Recordings
+## Results on Six Unseen People
 
-Every method was evaluated on **12,000 real test recordings** in the supplied comparison.
+Each fold trains on one user (u3, u4 or u5) with **50 recordings per gesture**, the only real data used, and tests on the six remaining people. Values are macro-F1, averaged over three seeds.
 
-| Training strategy | Accuracy | Macro-F1 |
-| --- | ---: | ---: |
-| Simulation-only | 24.50% | 0.2008 |
-| Transfer | 43.28% | 0.3636 |
-| Real-only | 46.13% | 0.4438 |
-| Mixed | 55.93% | 0.5211 |
-| CORAL | 58.45% | 0.5490 |
-| DANN | **62.23%** | **0.6016** |
-| Cross-domain contrastive | 57.66% | 0.5477 |
+| Training data | u3 | u4 | u5 | Mean |
+| --- | ---: | ---: | ---: | ---: |
+| Real only | 0.28 | 0.52 | 0.31 | 0.37 |
+| Real + mixing | 0.43 | 0.73 | 0.80 | 0.65 |
+| Real + noise-floor twin | 0.67 | 0.66 | 0.63 | 0.65 |
+| Mixing + noise-floor twin | 0.73 | 0.80 | 0.76 | 0.76 |
+| Mixing + background transplant | 0.83 | **0.89** | **0.82** | 0.85 |
+| Transplant + scattering randomizer | **0.93** | 0.83 | **0.82** | **0.86** |
 
-![Real-test accuracy for seven training methods](/Portfolio-Website/images/projects/video-to-virtual-radar/results.png)
-*Chart reproduced from the paper's reported values. These are single-run comparisons without reported uncertainty intervals.*
+The background transplant is better than the noise-floor twin on every fold. Adding the randomizer gives the best result on fold u3, but costs 0.06 on fold u4, where it overshoots: the fit absorbs not only scattering but anything else that decorrelates the receivers, such as that user's motion and non-white noise.
 
-Mixed training improved on real-only training even without an explicit alignment loss. DANN performed best, while simulation-only and sequential transfer remained below the real-only baseline. The result supports combining simulated examples with real supervision in this evaluated setting.
-
-Training effort differed substantially: **DANN used 1,560 optimizer updates versus 224 for real-only**. The comparison therefore measures complete training strategies, not the isolated value of synthetic data under an equal compute budget. The paper also does not isolate the gains from motion diffusion, placement randomization, or individual processing stages.
+![Change in test confusion when the scattering randomizer is added, for folds u3 and u4](/Portfolio-Website/images/projects/video-to-virtual-radar/confusion-change.png)
+*Change in test confusion when the randomizer is added. On u3 it removes most swipes mistaken for Push; on u4 a third of Swipe Up recordings move to other classes. Both depend on the elevation map, where the gap is largest.*
 
 ---
 
 ## Key Learnings & Next Steps
 
-- **Representation details affect the physics.** Incorrect timing changes Doppler; incorrect placement changes range; inconsistent coordinate conventions change angular signs.
-- **More synthetic trials do not automatically mean more independent diversity.** Generated motion must be checked for gesture direction, stroke count, and plausible trajectories.
-- **Real supervision helps identify transferable features.** The strongest results came from joint training and domain-aware objectives rather than simulation pretraining alone.
-- **Controlled ablations are the next step.** Match optimizer updates, document real-label budgets, repeat across seeds, and compare source motion, geometric randomization, and generated-motion diversity separately.
-- **Runtime deployment needs additional work.** The current model classifies complete recordings; background rejection, gesture-onset detection, causal normalization, and embedded latency remain to be evaluated.
-
-The digital twin is an **offline, parameterized motion–radar model**, not a continuously synchronized replica of a particular person or room. Its value is making the data-generation process controllable and inspectable before committing to more physical measurements.
+- **Compare a twin domain by domain.** Range and Doppler looked right from the start; the problem only showed up once angle and phase were checked against paired measurements.
+- **The data you already have can calibrate the simulation.** The same few recordings that train the classifier supply the noise, the background and the scattering statistics.
+- **Backgrounds are a hidden shortcut.** A classifier can learn a person's idle motion instead of the gesture, and mixing backgrounds across gestures removes much of it.
+- **The randomizer cannot yet separate scattering from its confounders.** With 250 recordings, motion differences and coloured noise get fitted along with it, which is why it helps one user and hurts another.
+- **The evidence is still narrow.** One dataset, one paired participant and three calibration participants; validating across more people, rooms and activities is next.
 
 ---
 
 ## Research Context
 
-Based on *From Video to Virtual Radar: A Motion-Driven Digital Twin Workflow for Data-Limited Gesture Recognition*, by Josh Visser, University of Waterloo.
+Based on *Narrowing the Sim-to-Real Gap in Radar Motion Sensing with Measurement-Guided Digital Twins*, by Josh Visser, Sebastian Ratto Valderrama and George Shaker, University of Waterloo. It builds on my earlier video-to-virtual-radar workflow.
 
-Diagrams were created for this project page from the paper's methods; the results chart uses its reported measurements. The date above is the portfolio entry date, not a publication date.
+Figures are adapted from the manuscript. The date above is the portfolio entry date, not a publication date.

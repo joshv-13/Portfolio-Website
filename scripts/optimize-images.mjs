@@ -44,9 +44,9 @@ const covers = {
   'glideguard-retractable-needle': ['glideguard/exploded.png', 0, 12, 1106, 622],
   'medially-smart-pillbox': ['medially/device-render.png', 0, 32, 669, 376],
   'Blind-Corner-Sensing': ['blind-corner-sensing/hero.png', 0, 0, 1672, 941],
-  'Radar-Camera-Digital-Twin': ['radar-camera-digital-twin/hero.png', 0, 0, 1672, 941],
   'Touchless-Access-Reflectarray': ['touchless-access-reflectarray/hero.png', 0, 0, 1672, 941],
   'Video-to-Virtual-Radar': ['video-to-virtual-radar/hero.png', 0, 0, 1672, 941],
+  'Patch-Array-Antenna': ['patch-array-antenna/geometry.png', 0, 200, 1254, 705],
 }
 for (const [slug, [f, left, top, width, height]] of Object.entries(covers))
   jobs.push(() =>

@@ -1,0 +1,89 @@
+---
+title: "Low-Profile Circularly Polarized Patch Array for a Satellite Link"
+tag: "Antenna Design"
+date: "2026-12-15"
+excerpt: A 2 × 2 corner-truncated patch array at 1575 MHz, designed and simulated in HFSS for a truck roof, reaching 8.6 dBi of zenith gain with a 1.42 dB axial ratio.
+image: "/Portfolio-Website/images/projects/patch-array-antenna/geometry.png"
+tech: [Antenna Design, Microstrip Patch Arrays, Circular Polarization, Ansys HFSS, Impedance Matching, Parametric Optimization]
+---
+
+## Overview
+
+This graduate course project (ECE 770, University of Waterloo) asked for a **low-profile transmitting antenna** on the roof of a truck, talking to a satellite directly overhead at **1575 MHz**, the GPS L1 band. The antenna sits on a conducting box of 35 × 35 × 5 cm and has to stay inside a **25 × 25 cm footprint** and **10 cm of height**.
+
+I chose a **2 × 2 array of corner-truncated microstrip patches**, designed it from first principles, and tuned it in **Ansys HFSS**. The final design is only 1.6 mm tall, radiates straight up, and is right-hand circularly polarized.
+
+---
+
+## Choosing the Topology
+
+| Candidate | Why it was or wasn't chosen |
+| --- | --- |
+| Single microstrip patch | Low profile and easy to feed, but limited gain; kept as the array element |
+| Crossed dipole | Three-dimensional structure and balanced feed add mechanical and feed complexity |
+| Helical antenna | Naturally circular, but too tall for a low-profile roof mount |
+| Fabry–Pérot cavity | High gain, but the superstrate spacing pushes past the height limit |
+| **2 × 2 patch array** | Keeps a patch's low profile and zenith beam while adding gain |
+
+**Circular polarization** suits a satellite link because the received signal does not depend on how the truck is rotated. Cutting two opposite corners of a square patch splits its two orthogonal modes slightly in frequency; between them, they can be excited with equal amplitude and a 90° phase difference from a single feed.
+
+---
+
+## Design
+
+- **Substrate:** Rogers RO3003, 1.6 mm thick, chosen for low loss and good efficiency.
+- **Patch size:** 54.5 mm from the transmission-line model, refined to **54.2 mm** in simulation.
+- **Corner truncation:** 7.4 mm, tuned for the best axial ratio at 1575 MHz.
+- **Feed:** one coaxial probe per patch, 13.5 mm from the centre, matched toward 50 Ω.
+- **Array spacing:** a 41.05 mm gap between neighbouring patches, with the conducting box as the ground plane.
+
+![Final 2 × 2 corner-truncated patch array with feed and passive probe positions](/Portfolio-Website/images/projects/patch-array-antenna/geometry.png)
+*The final geometry. The red dot is the driven coaxial feed of each patch; the green dot is the unexcited passive probe that balances the two modes.*
+
+---
+
+## The Problem, and the Fix
+
+The textbook single-feed design did not work in simulation. The two modes ended up badly unbalanced, and the antenna was neither matched nor circularly polarized. Adding a second active feed made it worse.
+
+What fixed it was a **passive reactance compensator**: an unexcited coaxial probe placed at the same distance from the patch centre as the driven feed, but rotated 90°. It loads both modes evenly, bringing their amplitudes and phase back into line.
+
+| Feed configuration | Axial ratio | Phase difference | Active reflection |
+| --- | ---: | ---: | ---: |
+| Single driven feed | 8.4 dB | 64.8° | −4.0 dB |
+| Two active feeds | 20.5 dB | 66.2° | −1.6 dB |
+| **Driven feed + passive probe** | **1.42 dB** | **84.6°** | **−15.4 dB** |
+
+---
+
+## Results
+
+| Metric | Target | Simulated |
+| --- | --- | ---: |
+| Resonant frequency | 1575 MHz | 1575 MHz |
+| Average active S11 | below −10 dB | **−15.38 dB** |
+| VSWR | below 2 | 1.39 |
+| Impedance bandwidth | — | 60 MHz |
+| Axial ratio | below 3 dB | **1.42 dB** |
+| Axial-ratio bandwidth | — | 22.9 MHz |
+| Peak realized gain | above 5 dBi, toward zenith | **8.56 dBi** |
+| Radiation efficiency | above 90% | 97.4% |
+
+![Simulated RHCP and LHCP realized gain toward the zenith versus frequency](/Portfolio-Website/images/projects/patch-array-antenna/rhcp-gain.png)
+*Right-hand circular gain toward the zenith peaks near 8.5 dB at 1575 MHz, far above the left-hand component.*
+
+![Simulated boresight axial ratio versus frequency](/Portfolio-Website/images/projects/patch-array-antenna/axial-ratio.png)
+*Boresight axial ratio. It stays below 3 dB over about 23 MHz around the design frequency.*
+
+With 1 W delivered to the antenna, the estimated power density at a satellite altitude of 20,200 km is about **1.4 × 10⁻¹⁵ W/m²**. A full link budget would also need the satellite's antenna gain, atmospheric and polarization losses, and receiver noise.
+
+---
+
+## Key Learnings
+
+- **Circular polarization is sensitive.** The axial-ratio bandwidth (23 MHz) is far narrower than the impedance bandwidth (60 MHz), so polarization, not matching, limits the usable band.
+- **A passive element can fix what a second feed cannot.** Balancing the modes with an unexcited probe worked better than driving both.
+- **More gain isn't free.** A larger aperture would raise gain but narrow the beam, making the link more sensitive to the truck tilting.
+- **Optimization is iterative.** Feed position, truncation and impedance all interact, and each full-wave run was expensive, so the parameter sweeps had to be planned carefully.
+
+These results are from simulation only; the antenna was not fabricated or measured.
