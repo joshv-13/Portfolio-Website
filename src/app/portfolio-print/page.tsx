@@ -23,8 +23,8 @@ export default function PortfolioPrint() {
         <h1>Josh Visser</h1>
         <p className="print-lead">
           Master’s student in Electrical and Computer Engineering at the University of Waterloo. I
-          work on small radars that can tell when someone has fallen, recognize a wave of the hand or
-          see around a blind corner, and on the antennas that make them work.
+          like building things that sense the world in new ways: radars, antennas and the software
+          that makes sense of what they pick up.
         </p>
         <ul className="print-contact">
           <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>

@@ -24,9 +24,8 @@ export default function Home() {
           <h1>Josh Visser</h1>
           <p>
             I’m a master’s student in Electrical and Computer Engineering at the University of
-            Waterloo. I work on small radars that can tell when someone has fallen, recognize a
-            wave of the hand or see around a blind corner, and on the antennas that make them
-            work. Here are my projects, papers and photos.
+            Waterloo. I like building things that sense the world in new ways: radars, antennas
+            and the software that makes sense of what they pick up. Here’s what I’ve made so far.
           </p>
           <div className="button-row">
             <Link className="button" href="/projects">See my projects</Link>
