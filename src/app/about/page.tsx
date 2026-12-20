@@ -38,7 +38,7 @@ export default function AboutPage() {
             somewhere new. Photography gives me a way to capture some of the beautiful places I get
             to visit and the moments I want to remember.
           </p>
-          <a className="button" href={RESUME}>Read my résumé</a>
+          <a className="button" href={RESUME} target="_blank" rel="noopener">Read my résumé</a>
         </div>
         <Picture src="biography-home.png" alt="Josh Visser in Venice" sizes="(min-width: 800px) 36vw, 100vw" priority />
       </section>

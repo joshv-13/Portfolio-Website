@@ -39,8 +39,6 @@ const jobs = fs
 const covers = {
   'Activity-Monitoring': ['ltc-bathroom-radar/hero.jpg', 0, 330, 1024, 576],
   'Multi-Radar': ['multi-radar/multi-radar-hero.jpg', 0, 270, 1024, 576],
-  'synthetic-lung': ['synthetic-lung/hero.jpg', 0, 250, 1024, 576],
-  'summitsafe-boot': ['summitsafe/prototype.png', 900, 466, 1312, 738],
   'glideguard-retractable-needle': ['glideguard/exploded.png', 0, 12, 1106, 622],
   'medially-smart-pillbox': ['medially/device-render.png', 0, 32, 669, 376],
   'Blind-Corner-Sensing': ['blind-corner-sensing/hero.png', 0, 0, 1672, 941],

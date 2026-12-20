@@ -15,7 +15,7 @@ export default function ContactPage() {
       <ul className="contact-links">
         <li><a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a><span>Work history and messages</span></li>
         <li><a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a><span>Code, including this site</span></li>
-        <li><a href={RESUME}>Résumé</a><span>PDF, two pages</span></li>
+        <li><a href={RESUME} target="_blank" rel="noopener">Résumé</a><span>PDF, two pages</span></li>
       </ul>
       <p className="muted">Based in Toronto, Canada</p>
     </div>

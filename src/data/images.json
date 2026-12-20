@@ -39,18 +39,6 @@
   "h": 683,
   "small": "covers/Patch-Array-Antenna-800.webp"
  },
- "covers/summitsafe-boot.png": {
-  "src": "covers/summitsafe-boot.webp",
-  "w": 1312,
-  "h": 738,
-  "small": "covers/summitsafe-boot-800.webp"
- },
- "covers/synthetic-lung.png": {
-  "src": "covers/synthetic-lung.webp",
-  "w": 1024,
-  "h": 576,
-  "small": "covers/synthetic-lung-800.webp"
- },
  "covers/Touchless-Access-Reflectarray.png": {
   "src": "covers/Touchless-Access-Reflectarray.webp",
   "w": 1672,
@@ -398,36 +386,6 @@
   "w": 1210,
   "h": 364,
   "small": "projects/patch-array-antenna/rhcp-gain-800.webp"
- },
- "projects/summitsafe/architecture.png": {
-  "src": "projects/summitsafe/architecture.webp",
-  "w": 1172,
-  "h": 922,
-  "small": "projects/summitsafe/architecture-800.webp"
- },
- "projects/summitsafe/hero.jpg": {
-  "src": "projects/summitsafe/hero.webp",
-  "w": 1820,
-  "h": 524,
-  "small": "projects/summitsafe/hero-800.webp"
- },
- "projects/summitsafe/prototype.png": {
-  "src": "projects/summitsafe/prototype.webp",
-  "w": 2000,
-  "h": 1089,
-  "small": "projects/summitsafe/prototype-800.webp"
- },
- "projects/synthetic-lung/breathing-mechanics.jpg": {
-  "src": "projects/synthetic-lung/breathing-mechanics.webp",
-  "w": 2000,
-  "h": 1568,
-  "small": "projects/synthetic-lung/breathing-mechanics-800.webp"
- },
- "projects/synthetic-lung/hero.jpg": {
-  "src": "projects/synthetic-lung/hero.webp",
-  "w": 1024,
-  "h": 1024,
-  "small": "projects/synthetic-lung/hero-800.webp"
  },
  "projects/touchless-access-reflectarray/gesture-examples.png": {
   "src": "projects/touchless-access-reflectarray/gesture-examples.webp",

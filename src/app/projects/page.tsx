@@ -15,7 +15,7 @@ export default function ProjectsPage() {
       <header className="page-head">
         <h1>Projects</h1>
         <p>Radar research from the University of Waterloo, and the biomedical devices I built before it.</p>
-        <a className="button is-quiet page-head-button" href={PORTFOLIO_PDF}>Download all projects (PDF)</a>
+        <a className="button is-quiet page-head-button" href={PORTFOLIO_PDF} target="_blank" rel="noopener">Download all projects (PDF)</a>
       </header>
       <Link href="/how-radar-works" className="fmcw-banner">
         <span className="eyebrow">Interactive</span>

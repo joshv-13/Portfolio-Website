@@ -24,13 +24,14 @@ export default function Home() {
           <h1>Josh Visser</h1>
           <p>
             I’m a master’s student in Electrical and Computer Engineering at the University of
-            Waterloo, working on radar sensing and electromagnetics with Professor George Shaker.
-            This is where I keep my projects, publications and photos.
+            Waterloo. I work on small radars that can tell when someone has fallen, recognize a
+            wave of the hand or see around a blind corner, and on the antennas that make them
+            work. Here are my projects, papers and photos.
           </p>
           <div className="button-row">
             <Link className="button" href="/projects">See my projects</Link>
-            <a className="button is-quiet" href={RESUME}>Read my résumé</a>
-            <a className="button is-quiet" href={PORTFOLIO_PDF}>Portfolio (PDF)</a>
+            <a className="button is-quiet" href={RESUME} target="_blank" rel="noopener">Read my résumé</a>
+            <a className="button is-quiet" href={PORTFOLIO_PDF} target="_blank" rel="noopener">Portfolio (PDF)</a>
           </div>
         </div>
       </section>
