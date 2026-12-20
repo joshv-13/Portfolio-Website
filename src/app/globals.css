@@ -359,7 +359,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 /* PDF portfolio (printed from /portfolio-print) */
-.print-doc { max-width: 7.2in; margin-inline: auto; padding: 1.5rem 0; font-size: 10pt; line-height: 1.45; }
+.print-doc { max-width: 7.3in; margin-inline: auto; padding: 1.5rem 0; font-size: 9.4pt; line-height: 1.38; }
 .print-doc a { color: var(--blue); }
 .print-doc h1 { font-size: 30pt; margin-top: 0.2rem; }
 .print-doc h2 { font-size: 15pt; line-height: 1.2; }
@@ -379,24 +379,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .print-project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 0.3rem; border-bottom: 2px solid var(--midnight); margin-bottom: 0.5rem; }
 .print-meta { font-size: 8.5pt; font-weight: 650; letter-spacing: 0.05em; text-transform: uppercase; color: var(--blue); }
 .print-web { font-size: 9pt; white-space: nowrap; }
-.print-built { margin-top: 0.45rem; font-size: 10.5pt; }
+.print-built { margin-top: 0.4rem; }
+.print-why p + p { margin-top: 0.3rem; }
+.print-why ul { list-style: disc; padding-left: 1.1rem; margin-top: 0.1rem; }
+.print-why li + li { margin-top: 0.1rem; }
 .print-role { margin-top: 0.25rem; font-size: 9pt; color: var(--muted); font-style: italic; }
-.print-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.1rem; margin-top: 0.8rem; }
+.print-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem; margin-top: 0.6rem; }
 .print-project > div:not(.print-grid):not(.print-figures) { margin-top: 0.8rem; }
 .print-how { list-style: disc; padding-left: 1.1rem; }
-.print-how li + li { margin-top: 0.25rem; }
+.print-how li + li { margin-top: 0.15rem; }
 .print-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
 .print-table th { text-align: left; font-weight: 650; border-bottom: 1.5px solid var(--ink); padding: 0.25rem 0.4rem 0.25rem 0; }
 .print-table td { border-bottom: 1px solid var(--line); padding: 0.28rem 0.4rem 0.28rem 0; vertical-align: top; }
 .print-table td:not(:first-child), .print-table th:not(:first-child) { text-align: right; white-space: nowrap; }
 .print-table tr.is-best td { font-weight: 700; color: var(--midnight); background: var(--tint); }
 .print-caption, .print-figures figcaption { margin-top: 0.3rem; font-size: 8.5pt; color: var(--muted); }
-.print-figures { display: grid; gap: 0.9rem; margin-top: 0.9rem; grid-template-columns: 1fr 1fr; align-items: start; }
+.print-figures { display: grid; gap: 0.8rem; margin-top: 0.6rem; grid-template-columns: 1fr 1fr; align-items: start; }
 .print-figures.n1, .print-figures .is-wide { grid-template-columns: 1fr; grid-column: 1 / -1; }
 .print-figures figure { margin: 0; break-inside: avoid; }
-.print-figures img { display: block; width: 100%; height: auto; max-height: 3.1in; object-fit: contain; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
-.print-figures .is-wide img { height: auto; max-height: 3.3in; }
-.print-why { margin-top: 0.9rem; padding: 0.55rem 0.8rem; border-left: 3px solid var(--blue); background: var(--tint); }
+.print-figures img { display: block; width: 100%; height: auto; max-height: 2.1in; object-fit: contain; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+.print-figures .is-wide img { height: auto; max-height: 2in; }
+.print-why { margin-top: 0.6rem; padding: 0.55rem 0.8rem; border-left: 3px solid var(--blue); background: var(--tint); }
 .print-list li { display: grid; gap: 0.05rem; padding: 0.35rem 0; border-bottom: 1px solid var(--line); font-size: 9pt; }
 .print-back h2 + .print-list { margin-top: 0.4rem; }
 .print-back .print-grid h2 { font-size: 13pt; }
@@ -404,12 +407,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .print-doc .skills > div + div { margin-top: 0.5rem; }
 .print-doc .skills > div { display: block; }
 
-@page { size: letter; margin: 0.55in 0.6in 0.6in; }
+@page { size: letter; margin: 0.45in 0.55in 0.5in; }
 @media print {
   .site-header, .site-footer, .skip-link { display: none !important; }
   .print-doc { max-width: none; padding: 0; }
   .print-project { break-before: page; margin-top: 0; }
-  .print-table, .print-why, .print-grid > div { break-inside: avoid; }
+  /* Each project is exactly one page: the figures take whatever height is left. */
+  .print-project:not(.print-back) { height: 9.95in; display: flex; flex-direction: column; overflow: hidden; }
+  .print-project:not(.print-back) > * { flex: none; }
+  .print-project:not(.print-back) > .print-figures { flex: 1 1 0; min-height: 1.6in; display: flex; gap: 0.8rem; }
+  .print-project:not(.print-back) > .print-figures { align-items: stretch; }
+  .print-figures.is-stacked { flex-direction: column; }
+  .print-figures .print-figures { display: flex; flex: 1 1 0; min-width: 0; min-height: 0; margin: 0; gap: 0.8rem; }
+  .print-figures figure { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+  .print-figures figure img, .print-figures .is-wide img { flex: 1 1 0; min-height: 0; height: 100%; max-height: none; width: 100%; object-fit: contain; padding: 0.08in; }
+  .print-figures figcaption { flex: none; }
+  .print-table { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
 }
 

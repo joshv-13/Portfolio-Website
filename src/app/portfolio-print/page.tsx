@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import Picture from '../components/Picture'
-import { portfolio } from '@/data/portfolio'
+import Picture, { findImage } from '../components/Picture'
+import { portfolio, type PortfolioFigure } from '@/data/portfolio'
 import { awards, publications, skills } from '@/data/about'
 import { EMAIL, GITHUB, LINKEDIN, SITE_URL } from '@/lib/site'
 
@@ -14,6 +14,45 @@ export const metadata: Metadata = {
 }
 
 const strip = (u: string) => u.replace(/^https?:\/\//, '')
+const aspect = (src: string) => {
+  const f = findImage(src)
+  return f?.w && f?.h ? f.w / f.h : 1.5
+}
+
+function Fig({ f, grow }: { f: PortfolioFigure; grow: number }) {
+  return (
+    <figure className={f.wide ? 'is-wide' : undefined} style={{ flexGrow: Math.round(100 * grow) }}>
+      <Picture src={f.src} alt={f.caption} priority />
+      <figcaption>{f.caption}</figcaption>
+    </figure>
+  )
+}
+
+/*
+ * The figures fill whatever height the page has left. Each one's share of the space follows
+ * its aspect ratio, so the boxes hug the images: side by side when they fit in a row,
+ * otherwise stacked, or (side) the first on the left and the rest stacked on the right.
+ */
+function Figures({ figures, side }: { figures: PortfolioFigure[]; side: boolean }) {
+  if (side && figures.length > 1) {
+    const rest = figures.slice(1)
+    const restWidth = 1 / rest.reduce((t, f) => t + 1 / aspect(f.src), 0)
+    return (
+      <div className="print-figures">
+        <Fig f={figures[0]} grow={aspect(figures[0].src)} />
+        <div className="print-figures is-stacked" style={{ flexGrow: Math.round(100 * restWidth) }}>
+          {rest.map((f) => <Fig key={f.src} f={f} grow={1 / aspect(f.src)} />)}
+        </div>
+      </div>
+    )
+  }
+  const stacked = figures.some((f) => f.wide) || figures.reduce((t, f) => t + aspect(f.src), 0) > 4.2
+  return (
+    <div className={`print-figures${stacked ? ' is-stacked' : ''}`}>
+      {figures.map((f) => <Fig key={f.src} f={f} grow={stacked ? 1 / aspect(f.src) : aspect(f.src)} />)}
+    </div>
+  )
+}
 
 export default function PortfolioPrint() {
   return (
@@ -64,6 +103,7 @@ export default function PortfolioPrint() {
               <a className="print-web" href={url}>Full write-up ↗</a>
             </header>
             <h2><a href={url}>{p.title}</a></h2>
+            <p className="print-built"><strong>The problem.</strong> {p.problem}</p>
             <p className="print-built"><strong>What I built.</strong> {p.built}</p>
             {p.role && <p className="print-role">{p.role}</p>}
 
@@ -90,16 +130,13 @@ export default function PortfolioPrint() {
               )}
             </div>
 
-            <div className={`print-figures n${p.figures.length}`}>
-              {p.figures.map((f) => (
-                <figure key={f.src} className={f.wide ? 'is-wide' : undefined}>
-                  <Picture src={f.src} alt={f.caption} priority />
-                  <figcaption>{f.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
+            <Figures figures={p.figures} side={p.layout === 'side'} />
 
-            <p className="print-why"><strong>Why it’s interesting.</strong> {p.why}</p>
+            <div className="print-why">
+              <p><strong>Why it’s interesting.</strong> {p.why}</p>
+              <p className="print-learned"><strong>What I learned.</strong></p>
+              <ul>{p.learned.map((l) => <li key={l}>{l}</li>)}</ul>
+            </div>
           </section>
         )
       })}
