@@ -46,7 +46,7 @@ const covers = {
   'Blind-Corner-Sensing': ['blind-corner-sensing/hero.png', 0, 0, 1672, 941],
   'Touchless-Access-Reflectarray': ['touchless-access-reflectarray/hero.png', 0, 0, 1672, 941],
   'Video-to-Virtual-Radar': ['video-to-virtual-radar/hero.png', 0, 0, 1672, 941],
-  'Patch-Array-Antenna': ['patch-array-antenna/geometry.png', 0, 200, 1254, 705],
+  'Patch-Array-Antenna': ['patch-array-antenna/geometry.png', 20, 200, 1214, 683],
 }
 for (const [slug, [f, left, top, width, height]] of Object.entries(covers))
   jobs.push(() =>

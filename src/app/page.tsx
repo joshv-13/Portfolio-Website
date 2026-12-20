@@ -49,7 +49,7 @@ export default function Home() {
             </p>
             <p className="radar-band-links">
               <Link href="/projects/Activity-Monitoring">Read about the study</Link>
-              <Link href="/projects#how-radar-works">See how FMCW radar works</Link>
+              <Link href="/how-radar-works">See how FMCW radar works</Link>
             </p>
           </div>
           <RadarView />

@@ -24,9 +24,9 @@ const steps = [
 ] as const
 type Step = (typeof steps)[number]['key']
 
-const W = 480
-const H = 300
-const PAD = { l: 52, r: 16, t: 18, b: 44 }
+const W = 520
+const H = 250
+const PAD = { l: 52, r: 16, t: 14, b: 40 }
 const PW = W - PAD.l - PAD.r
 const PH = H - PAD.t - PAD.b
 
@@ -44,20 +44,8 @@ export default function FmcwTutorial() {
   const phasePerChirp = (4 * Math.PI * speed * TC) / LAMBDA // rad
   const rxPhase = Math.PI * Math.sin((angle * Math.PI) / 180) // rad, λ/2 spacing
 
-  const index = steps.findIndex((s) => s.key === step)
-
   return (
-    <section className="fmcw" aria-labelledby={`${id}-title`}>
-      <div className="fmcw-intro">
-        <p className="eyebrow">Interactive</p>
-        <h2 id={`${id}-title`}>How FMCW radar works</h2>
-        <p>
-          Most of my projects use a small 60 GHz FMCW radar. One chip measures how far away
-          something is, how fast it is moving and which direction it is in, without a camera.
-          Here’s how, in four steps. Drag the sliders to move the target.
-        </p>
-      </div>
-
+    <section className="fmcw" aria-label="How FMCW radar works">
       <div className="fmcw-tabs" role="tablist" aria-label="Steps">
         {steps.map((s, i) => (
           <button
@@ -89,15 +77,13 @@ export default function FmcwTutorial() {
             <>
               <h3>A chirp, and its echo</h3>
               <p>
-                The radar sends a <strong>chirp</strong>: a signal whose frequency sweeps steadily
-                upward, here from 58 to 63.5 GHz in about 92 µs. It bounces off whatever is in front
-                and comes back slightly later.
+                The radar sends a <strong>chirp</strong>, a signal sweeping from 58 to 63.5 GHz in
+                about 92 µs. It bounces off the target and comes back slightly later.
               </p>
               <p>
-                Because the frequency keeps rising, the echo is always a little <em>lower</em> than
-                what is being sent at that moment. Mixing the two leaves just that difference, the{' '}
-                <strong>beat frequency</strong>. The farther the target, the longer the delay and the
-                bigger the gap.
+                Since the frequency keeps rising, the echo is always a little lower than what is being
+                sent. Mixing the two leaves that gap, the <strong>beat frequency</strong>: the farther
+                the target, the bigger it is.
               </p>
             </>
           )}
@@ -105,12 +91,12 @@ export default function FmcwTutorial() {
             <>
               <h3>Beat frequency becomes distance</h3>
               <p>
-                A Fourier transform of each chirp splits the beat signal into its frequencies. Each
-                one maps directly to a distance, so every object shows up as a peak at its range.
+                A Fourier transform of each chirp splits the beat signal into its frequencies. Each maps
+                to a distance, so every object shows up as a peak at its range.
               </p>
               <p>
-                How close two peaks can be and still be told apart depends only on the bandwidth:
-                5.5 GHz gives about <strong>2.7 cm</strong>.
+                How close two objects can be and still be told apart depends only on the bandwidth:
+                5.5 GHz gives <strong>2.7 cm</strong>.
               </p>
             </>
           )}
@@ -118,14 +104,13 @@ export default function FmcwTutorial() {
             <>
               <h3>Phase from chirp to chirp becomes speed</h3>
               <p>
-                A moving target changes distance by a fraction of a millimetre between chirps. That
-                barely moves the range peak, but it rotates the echo’s <strong>phase</strong>, since
-                the wavelength is only 5 mm.
+                Between chirps, a moving target shifts by a fraction of a millimetre. With a 5 mm
+                wavelength, that visibly rotates the echo’s <strong>phase</strong>.
               </p>
               <p>
-                A second Fourier transform across chirps turns that steady rotation into a speed,
-                giving a <strong>range–Doppler map</strong>. Still objects, like walls, stay on the
-                zero-speed line, which is how moving people stand out.
+                A second Fourier transform across chirps turns that rotation into speed, giving a{' '}
+                <strong>range–Doppler map</strong>. Walls stay on the zero-speed line, so moving people
+                stand out.
               </p>
             </>
           )}
@@ -133,24 +118,15 @@ export default function FmcwTutorial() {
             <>
               <h3>Two receivers give the direction</h3>
               <p>
-                The radar has receive antennas half a wavelength apart. An echo arriving from the side
-                reaches one slightly before the other, so the two see a <strong>phase difference</strong>.
+                The receive antennas sit half a wavelength apart. An echo from the side reaches one
+                first, so the two see a <strong>phase difference</strong>.
               </p>
               <p>
-                Measuring that difference gives the angle. With one horizontal and one vertical pair,
-                the radar can tell left from right and up from down, which is what separates a swipe
-                from a push in my gesture work.
+                That difference gives the angle. A horizontal and a vertical pair tell left from right
+                and up from down, which is what separates a swipe from a push in my gesture work.
               </p>
             </>
           )}
-        </div>
-
-        <figure className="fmcw-figure">
-          {step === 'chirp' && <ChirpPlot range={range} beat={beat} />}
-          {step === 'range' && <RangePlot range={range} />}
-          {step === 'speed' && <SpeedPlot range={range} speed={speed} phase={phasePerChirp} />}
-          {step === 'angle' && <AnglePlot angle={angle} phase={rxPhase} />}
-
           <div className="fmcw-controls">
             {step !== 'angle' && (
               <Slider
@@ -179,7 +155,7 @@ export default function FmcwTutorial() {
             )}
           </div>
 
-          <figcaption aria-live="polite">
+          <p className="fmcw-readout" aria-live="polite">
             {step === 'chirp' && (
               <>Round-trip delay {fmt(tau * 1e9, 1)} ns, beat frequency <strong>{fmt(beat / 1e3, 0)} kHz</strong>. The delay is drawn much larger than it really is.</>
             )}
@@ -192,18 +168,18 @@ export default function FmcwTutorial() {
             {step === 'angle' && (
               <>Phase difference <strong>{fmt((rxPhase * 180) / Math.PI, 0)}°</strong> between the receivers → angle {angle}°.</>
             )}
-          </figcaption>
+          </p>
+        </div>
+
+        <figure className="fmcw-figure">
+          {step === 'chirp' && <ChirpPlot range={range} beat={beat} />}
+          {step === 'range' && <RangePlot range={range} />}
+          {step === 'speed' && <SpeedPlot range={range} speed={speed} phase={phasePerChirp} />}
+          {step === 'angle' && <AnglePlot angle={angle} phase={rxPhase} />}
+
         </figure>
       </div>
 
-      <div className="fmcw-pager">
-        <button type="button" className="button is-quiet" disabled={index === 0} onClick={() => setStep(steps[index - 1].key)}>
-          Previous
-        </button>
-        <button type="button" className="button is-quiet" disabled={index === steps.length - 1} onClick={() => setStep(steps[index + 1].key)}>
-          Next step
-        </button>
-      </div>
     </section>
   )
 }
@@ -317,7 +293,7 @@ function SpeedPlot({ range, speed, phase }: { range: number; speed: number; phas
   const ry = (r: number) => y(r / R_MAX)
   const n = 8
   return (
-    <svg viewBox={`0 0 ${W} ${H + 80}`} role="img" aria-label={`Range–Doppler map with the target at ${range.toFixed(2)} metres moving at ${speed.toFixed(2)} metres per second`}>
+    <svg viewBox={`0 0 ${W} ${H + 56}`} role="img" aria-label={`Range–Doppler map with the target at ${range.toFixed(2)} metres moving at ${speed.toFixed(2)} metres per second`}>
       <rect className="fmcw-static" x={vx(-0.06)} y={y(1)} width={vx(0.06) - vx(-0.06)} height={PH} />
       <Axes
         xLabel="Speed (m/s), negative = toward the radar"
@@ -328,15 +304,15 @@ function SpeedPlot({ range, speed, phase }: { range: number; speed: number; phas
       <circle className="fmcw-static-dot" cx={vx(0)} cy={ry(4.4)} r="7" />
       <text className="fmcw-note" x={vx(0) + 12} y={ry(4.4) + 4}>wall</text>
       <ellipse className="fmcw-target" cx={vx(speed)} cy={ry(range)} rx="12" ry="9" />
-      <g transform={`translate(${PAD.l} ${H + 22})`}>
+      <g transform={`translate(${PAD.l} ${H + 10})`}>
         <text className="fmcw-note" x="0" y="0">Echo phase, chirp by chirp</text>
         {Array.from({ length: n }, (_, k) => {
           const cx = 14 + k * ((PW - 28) / (n - 1))
           const a = -k * phase
           return (
             <g key={k} transform={`translate(${cx} 30)`}>
-              <circle className="fmcw-phasor-ring" r="14" />
-              <line className="fmcw-phasor" x1="0" y1="0" x2={12 * Math.cos(a)} y2={-12 * Math.sin(a)} />
+              <circle className="fmcw-phasor-ring" r="11" />
+              <line className="fmcw-phasor" x1="0" y1="0" x2={9 * Math.cos(a)} y2={-9 * Math.sin(a)} />
             </g>
           )
         })}
@@ -347,11 +323,11 @@ function SpeedPlot({ range, speed, phase }: { range: number; speed: number; phas
 
 function AnglePlot({ angle, phase }: { angle: number; phase: number }) {
   const cx = W / 2
-  const base = H - 60
+  const base = H - 50
   const sp = 46 // antenna spacing on screen
   const th = (angle * Math.PI) / 180
   const dir = { x: Math.sin(th), y: -Math.cos(th) } // toward the source
-  const waves = [0, 1, 2, 3, 4].map((k) => 70 + k * 40)
+  const waves = [0, 1, 2, 3].map((k) => 60 + k * 36)
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`An echo arriving from ${angle} degrees reaches the two receivers with a phase difference of ${Math.round((phase * 180) / Math.PI)} degrees`}>
       {/* incoming plane wavefronts, perpendicular to the arrival direction */}
@@ -362,7 +338,7 @@ function AnglePlot({ angle, phase }: { angle: number; phase: number }) {
         const uy = Math.sin(th) * 130
         return <line key={d} className="fmcw-wave" x1={px - ux} y1={py - uy} x2={px + ux} y2={py + uy} />
       })}
-      <line className="fmcw-arrow" x1={cx + dir.x * 230} y1={base + dir.y * 230} x2={cx + dir.x * 40} y2={base + dir.y * 40} markerEnd="url(#fmcw-head)" />
+      <line className="fmcw-arrow" x1={cx + dir.x * 175} y1={base + dir.y * 175} x2={cx + dir.x * 40} y2={base + dir.y * 40} markerEnd="url(#fmcw-head)" />
       <defs>
         <marker id="fmcw-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 0 10 5 0 10z" className="fmcw-head" />
@@ -373,7 +349,7 @@ function AnglePlot({ angle, phase }: { angle: number; phase: number }) {
       {[-1, 1].map((s) => (
         <g key={s}>
           <rect className="fmcw-antenna" x={cx + (s * sp) / 2 - 8} y={base - 6} width="16" height="8" rx="1.5" />
-          <text className="fmcw-note" x={cx + (s * sp) / 2} y={base + 36} textAnchor="middle">{s < 0 ? 'RX 1' : 'RX 2'}</text>
+          <text className="fmcw-note" x={cx + (s * sp) / 2} y={base + 32} textAnchor="middle">{s < 0 ? 'RX 1' : 'RX 2'}</text>
         </g>
       ))}
       <text className="fmcw-note" x={cx + 6} y={PAD.t + 12}>straight ahead</text>
