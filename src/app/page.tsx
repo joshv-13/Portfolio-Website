@@ -1,17 +1,10 @@
 import Link from 'next/link'
-import Picture from './components/Picture'
+import PhotoCarousel from './components/PhotoCarousel'
 import ProjectCard from './components/ProjectCard'
 import RadarField from './components/RadarField'
 import RadarView from './components/RadarView'
 import { getFeaturedProjects } from '@/lib/projects'
 import { EMAIL, PORTFOLIO_PDF, RESUME } from '@/lib/site'
-
-const strip = [
-  { file: 'Khao_Lak.jpeg', slug: 'monsoon-light', alt: 'Still lake seen from a wooden boat, Thailand' },
-  { file: 'Japan.jpeg', slug: 'quiet-morning', alt: 'Narrow street of wooden houses with lit lanterns, Japan' },
-  { file: 'whistler.jpeg', slug: 'alpine-winter', alt: 'Snow-covered dock on a frozen lake, Whistler' },
-  { file: 'giraffe.jpeg', slug: 'last-light', alt: 'Giraffe silhouetted against a low sun, East Africa' },
-]
 
 export default function Home() {
   const [lead, ...rest] = getFeaturedProjects()
@@ -73,13 +66,7 @@ export default function Home() {
           <h2>Away from the lab, I take photos</h2>
           <Link href="/photography">All photos</Link>
         </div>
-        <div className="photo-strip">
-          {strip.map((p) => (
-            <Link key={p.slug} href={`/photography/${p.slug}`}>
-              <Picture src={`photography/${p.file}`} alt={p.alt} sizes="(min-width: 700px) 35vw, 50vw" />
-            </Link>
-          ))}
-        </div>
+        <PhotoCarousel />
       </section>
 
       <section className="wrap section closing">

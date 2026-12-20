@@ -43,6 +43,7 @@ export default function AboutPage() {
         <Picture src="biography-home.png" alt="Josh Visser in Venice" sizes="(min-width: 800px) 36vw, 100vw" priority />
       </section>
 
+      <div className="about-grid">
       <section id="skills" className="about-section">
         <h2>Skills</h2>
         <div className="scroll-box" tabIndex={0} role="region" aria-label="Skills">
@@ -101,6 +102,7 @@ export default function AboutPage() {
           </ul>
         </div>
       </section>
+      </div>
     </div>
   )
 }
